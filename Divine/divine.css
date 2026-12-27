@@ -969,7 +969,7 @@
   border: 0;
 }
 .divine-sheet .sheet-potion-row {
-  grid-template-columns: minmax(0, 1fr) 65px 65px;
+  grid-template-columns: minmax(0, 1fr) repeat(3, 65px);
   min-width: 0;
 }
 .divine-sheet .sheet-potion-wide {

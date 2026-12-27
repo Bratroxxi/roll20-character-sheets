@@ -1464,6 +1464,7 @@
               </select></label>
               <label class="sheet-field"><span data-i18n="de-stufe">Stufe</span><input type="number" name="attr_potion_level" min="0" step="1"></label>
               <label class="sheet-field"><span data-i18n="de-anzahl">Anzahl</span><input type="number" name="attr_potion_quantity" value="1" min="0" step="1"></label>
+              <label class="sheet-field"><span data-i18n="de-gewicht">Gewicht</span><input type="number" name="attr_potion_weight" placeholder="kg" data-i18n-placeholder="de-kg" min="0" step="any"></label>
               <label class="sheet-field sheet-potion-wide"><span data-i18n="de-trank-name-gift-krankheit">Name / Gift / Krankheit</span><input type="text" name="attr_potion_name"></label>
               <label class="sheet-field sheet-potion-wide sheet-potion-manual"><span data-i18n="de-heilt">Heilt</span><input type="text" name="attr_potion_heals"></label>
               <label class="sheet-field sheet-potion-wide sheet-potion-computed"><span data-i18n="de-heilt">Heilt</span><input type="text" name="attr_potion_healing" readonly></label>
@@ -1905,6 +1906,12 @@
     var request = ++inventoryWeightRequest;
     getSectionIDs("repeating_inventory", function (ids) {
       var rows = ids.map(function (id) { return "repeating_inventory_" + id + "_inventory_"; });
+      getSectionIDs("repeating_potionbag", function (potionIds) {
+        potionIds.forEach(function (id) { rows.push("repeating_potionbag_" + id + "_potion_"); });
+        calculateWeight(rows);
+      });
+    });
+    function calculateWeight(rows) {
       var keys = rows.reduce(function (fields, row) {
         return fields.concat([row + "quantity", row + "weight"]);
       }, armorWeightFields.slice());
@@ -1919,7 +1926,7 @@
         }, 0);
         setAttrs({inventory_total_weight: Math.round((armorWeight + inventoryWeight) * 1000000) / 1000000}, {silent: true});
       });
-    });
+    }
   }
   function recalcWeaponRows() {
     getSectionIDs("repeating_weapons", function (ids) {
@@ -1973,7 +1980,10 @@
         applyHealingToDamage(attrs, details.damageType, details.amount, out);
         if (!Object.keys(out).length) return;
         out[row + "quantity"] = quantity - 1;
-        setAttrs(out, {silent: true}, recalc);
+        setAttrs(out, {silent: true}, function () {
+          recalcInventoryWeight();
+          recalc();
+        });
       });
     });
   });
@@ -2263,6 +2273,7 @@
   on("sheet:opened", recalc);
   on("change:repeating_potionbag:potion_type change:repeating_potionbag:potion_level change:repeating_potionbag:potion_name", recalcPotionBag);
   on("sheet:opened change:repeating_inventory:inventory_quantity change:repeating_inventory:inventory_weight remove:repeating_inventory", recalcInventoryWeight);
+  on("change:repeating_potionbag:potion_quantity change:repeating_potionbag:potion_weight remove:repeating_potionbag", recalcInventoryWeight);
   on(armorWeightFields.map(function (field) { return "change:" + field; }).join(" "), recalcInventoryWeight);
   on("sheet:opened", recalcMagicAbilities);
   on("sheet:opened", recalcSkills);
