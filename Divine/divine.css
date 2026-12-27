@@ -1,0 +1,1683 @@
+/* Divine – Roll20 Character Sheet */
+.divine-sheet {
+  width: 100%;
+  max-width: 900px;
+  min-width: 0;
+  margin: 0 auto;
+  --divine-ink: #e9e4d8;
+  --divine-muted: #b7ad9b;
+  --divine-panel: #252321;
+  --divine-panel-2: #302d29;
+  --divine-line: #62594c;
+  --divine-accent: #b58b4b;
+  color: var(--divine-ink);
+  background: #191817;
+  padding: 10px;
+  font-family: Georgia, "Times New Roman", serif;
+}
+.divine-sheet * { box-sizing: border-box; }
+.divine-sheet .sheet-linked-output {
+  width: auto;
+  min-width: 28px;
+  max-width: 70px;
+  margin: 0;
+  padding: 2px 4px;
+  border: 0;
+  color: var(--divine-ink);
+  background: transparent;
+  box-shadow: none;
+  text-align: center;
+  font: inherit;
+  font-weight: bold;
+  pointer-events: none;
+}
+.divine-sheet .sheet-roll20-hidden { display: none; }
+.divine-sheet .sheet-modifier-roll-cell { display: flex; align-items: center; justify-content: center; gap: 3px; min-width: 0; }
+.divine-sheet .sheet-modifier-roll-cell > input[type="number"] { flex: 1 1 auto; min-width: 28px; }
+.divine-sheet .sheet-modifier-roll-cell > button { flex: 0 0 24px; width: 24px; min-width: 24px; height: 24px; padding: 0; }
+.divine-sheet .sheet-roll-inline { display: flex; align-items: center; justify-content: center; gap: 4px; }
+.divine-sheet .sheet-roll-inline > input { width: 34px; }
+.divine-sheet .sheet-roll20-note { color: var(--divine-muted); font-size: 12px; }
+.divine-sheet .sheet-tab-toggle { position: absolute; left: -9999px; }
+.divine-sheet .sheet-system-name {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+  color: var(--divine-accent);
+  font-size: 22px;
+  line-height: 1.2;
+  font-weight: bold;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.divine-sheet .sheet-system-name::before,
+.divine-sheet .sheet-system-name::after {
+  content: "";
+  flex: 1;
+  border-top: 1px solid var(--divine-line);
+}
+.divine-sheet .sheet-tabs {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  align-items: flex-end;
+  gap: 5px;
+  border-bottom: 2px solid var(--divine-accent); margin-bottom: 12px;
+}
+.divine-sheet .sheet-tabs > label,
+.divine-sheet .sheet-tabs > .sheet-contamination-tab {
+  display: inline-flex !important;
+  flex: 0 0 auto;
+  width: auto !important;
+  cursor: pointer; padding: 9px 16px; margin: 0;
+  color: var(--divine-muted); background: var(--divine-panel-2);
+  border: 1px solid var(--divine-line); border-bottom: 0;
+  border-radius: 5px 5px 0 0; font-weight: bold;
+}
+.divine-sheet .sheet-tabs > .sheet-contamination-tab {
+  cursor: default;
+  margin-left: auto;
+}
+#tab-general:checked ~ .sheet-tabs label[for="tab-general"],
+#tab-calculations:checked ~ .sheet-tabs label[for="tab-calculations"],
+#tab-combat:checked ~ .sheet-tabs label[for="tab-combat"],
+#tab-magic:checked ~ .sheet-tabs label[for="tab-magic"],
+#tab-equipment:checked ~ .sheet-tabs label[for="tab-equipment"] {
+  color: #1c1915; background: var(--divine-accent);
+}
+.divine-sheet .sheet-page { display: none; }
+#tab-general:checked ~ .sheet-general,
+#tab-calculations:checked ~ .sheet-calculations,
+#tab-combat:checked ~ .sheet-combat,
+#tab-magic:checked ~ .sheet-magic { display: block; }
+#tab-combat:checked ~ .sheet-combat {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  align-content: start;
+}
+#tab-equipment:checked ~ .sheet-equipment { display: block; }
+.divine-sheet .sheet-combat > .sheet-section,
+.divine-sheet .sheet-combat > .sheet-layout-row > .sheet-section {
+  margin-bottom: 0;
+}
+.divine-sheet .sheet-two-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: start; }
+.divine-sheet .sheet-column { min-width: 0; }
+
+
+.divine-sheet .sheet-combat-initiative-value {
+  align-items: center;
+  justify-content: space-between;
+  min-height: 54px;
+  padding: 8px 9px;
+  border: 1px solid var(--divine-line);
+  border-radius: 4px;
+  background: #191817;
+}
+.divine-sheet .sheet-combat-initiative-value span {
+  color: var(--divine-muted);
+  font-size: 11px;
+  text-transform: uppercase;
+}
+.divine-sheet .sheet-combat-initiative-value strong {
+  color: var(--divine-ink);
+  font-size: 24px;
+  font-variant-numeric: tabular-nums;
+}
+.divine-sheet .sheet-combat-attribute-row {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(85px, 1fr));
+  gap: 8px;
+  align-items: stretch;
+  overflow-x: auto;
+}
+.divine-sheet .sheet-combat-attribute {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 85px;
+  padding: 8px 5px;
+  border: 1px solid var(--divine-line);
+  border-radius: 4px;
+  background: #191817;
+  text-align: center;
+}
+.divine-sheet .sheet-combat-attribute span {
+  color: var(--divine-muted);
+  font-size: 10px;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+.divine-sheet .sheet-combat-attribute strong {
+  color: var(--divine-ink);
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
+}
+.divine-sheet .sheet-dice-roll {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 25px;
+  min-width: 25px;
+  height: 25px;
+  padding: 0;
+  border: 1px solid var(--divine-line);
+  border-radius: 4px;
+  color: var(--divine-ink);
+  background: #302d29;
+  cursor: pointer;
+  line-height: 1;
+}
+.divine-sheet .sheet-dice-roll:hover { border-color: var(--divine-accent); background: #40382d; }
+.divine-sheet button[type="action"].sheet-dice-roll {
+  font-family: "dicefontd20";
+  font-size: 16px;
+  line-height: 1;
+  position: relative;
+  z-index: 1;
+  pointer-events: auto;
+}
+.divine-sheet .sheet-combat-attribute-rollable {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 24px;
+  grid-template-rows: minmax(24px, auto) auto;
+  justify-items: center;
+  align-items: center;
+}
+.divine-sheet .sheet-combat-attribute-rollable > span {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 24px;
+}
+.divine-sheet .sheet-combat-attribute-rollable > strong {
+  grid-column: 1;
+  grid-row: 2;
+  padding-right: 0;
+}
+.divine-sheet .sheet-combat-attribute-rollable > .sheet-dice-roll {
+  position: static;
+  grid-column: 2;
+  grid-row: 2;
+  width: 21px;
+  min-width: 21px;
+  height: 21px;
+  font-size: 12px;
+  transform: none;
+}
+.divine-sheet .sheet-combat-attribute-rollable > strong {
+  min-width: 24px;
+}
+.divine-sheet .sheet-summary-row > .sheet-dice-roll { flex: 0 0 25px; }
+.divine-sheet .sheet-magic-sphere-options .sheet-dice-roll { flex: 0 0 23px; width: 23px; height: 23px; }
+.divine-sheet .sheet-roll-inline { display: flex; align-items: center; justify-content: center; gap: 5px; }
+.divine-sheet .sheet-roll-inline strong { min-width: 32px; text-align: center; }
+.divine-sheet .sheet-dice-roll-output {
+  position: fixed;
+  z-index: 99998;
+  right: 18px;
+  bottom: 18px;
+  display: grid;
+  gap: 5px;
+  max-width: min(520px, calc(100vw - 36px));
+  padding: 12px 15px;
+  border: 1px solid var(--divine-accent);
+  border-radius: 6px;
+  color: var(--divine-ink);
+  background: var(--divine-panel);
+  box-shadow: 0 8px 26px rgba(0, 0, 0, .45);
+  font-size: 13px;
+}
+.divine-sheet .sheet-dice-roll-output[hidden] { display: none; }
+.divine-sheet .sheet-dice-roll-output strong { color: #d7b574; }
+.divine-sheet .sheet-skill-summary-row { grid-template-columns: minmax(0, 1fr) 45px minmax(90px, auto) minmax(0, 1fr); }
+.divine-sheet .sheet-magic-sphere-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(85px, 1fr));
+  gap: 8px;
+  overflow-x: auto;
+}
+.divine-sheet .sheet-magic-attribute-row { grid-template-columns: repeat(6, minmax(85px, 1fr)); }
+.divine-sheet .sheet-sphere-roll-grid { grid-template-columns: repeat(8, minmax(85px, 1fr)); }
+@media (max-width: 760px) {
+  .divine-sheet .sheet-magic-sphere-summary-grid {
+    grid-template-columns: repeat(4, minmax(85px, 1fr));
+  }
+  .divine-sheet .sheet-magic-attribute-row { grid-template-columns: repeat(3, minmax(85px, 1fr)); }
+  .divine-sheet .sheet-sphere-roll-grid { grid-template-columns: repeat(4, minmax(85px, 1fr)); }
+}
+.divine-sheet .sheet-section {
+  background: var(--divine-panel); border: 1px solid var(--divine-line);
+  border-radius: 6px; padding: 12px; margin-bottom: 12px; min-width: 0;
+}
+.divine-sheet h2 {
+  color: #d7b574; font-size: 17px; line-height: 1.2;
+  margin: 0 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--divine-line);
+  text-transform: uppercase; letter-spacing: .04em;
+}
+.divine-sheet label.sheet-field {
+  display: block; color: var(--divine-muted); font-size: 11px;
+  text-transform: uppercase; letter-spacing: .04em; margin: 0;
+}
+.divine-sheet label.sheet-field > span[data-i18n] { margin-right: 5px; }
+.divine-sheet label.sheet-field.sheet-bestienwandler-subtype { margin-bottom: 10px; }
+.divine-sheet textarea[name="attr_race_specific"] { height: 64px; min-height: 64px; }
+.divine-sheet .sheet-bestienwandler-subtype[hidden] {
+  display: none;
+}
+.divine-sheet .sheet-bestienwandler-transformed[hidden],
+.divine-sheet .sheet-bestienwandler-calculations[hidden] {
+  display: none;
+}
+.divine-sheet .sheet-roll20-beastshifter,
+.divine-sheet .sheet-roll20-transformed { position: absolute; left: -9999px; }
+.divine-sheet label.sheet-field.sheet-bestienwandler-subtype,
+.divine-sheet label.sheet-check.sheet-bestienwandler-transformed,
+.divine-sheet .sheet-section.sheet-bestienwandler-calculations { display: none; }
+.divine-sheet .sheet-beast-form-groups {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.divine-sheet .sheet-beast-form-group {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  min-width: 0;
+}
+.divine-sheet .sheet-beast-form-group .sheet-field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 64px;
+  align-items: center;
+  gap: 8px;
+}
+.divine-sheet .sheet-beast-form-group .sheet-field > input,
+.divine-sheet .sheet-beast-form-group .sheet-field > select {
+  margin-top: 0;
+}
+.divine-sheet .sheet-beast-form-special { grid-column: 1 / -1; }
+.divine-sheet .sheet-beast-weapon-damage > span { display: block; }
+.divine-sheet .sheet-beast-weapon-damage > input { display: block; width: 100%; }
+@media (max-width: 850px) {
+  .divine-sheet .sheet-beast-form-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+  .divine-sheet .sheet-beast-form-groups { grid-template-columns: 1fr; }
+}
+.divine-sheet input[name="attr_is_beastshifter"]:checked ~ .sheet-calculations .sheet-bestienwandler-subtype,
+.divine-sheet input[name="attr_is_beastshifter"]:checked ~ .sheet-calculations .sheet-bestienwandler-calculations { display: block; }
+.divine-sheet input[name="attr_is_beastshifter"]:checked ~ .sheet-general .sheet-bestienwandler-transformed { display: flex; }
+.divine-sheet input[name="attr_is_transformed"]:checked ~ .sheet-general .sheet-normal-form-value { display: none; }
+.divine-sheet input[name="attr_is_transformed"]:not(:checked) ~ .sheet-general .sheet-transformed-form-value { display: none; }
+.divine-sheet input,
+.divine-sheet select,
+.divine-sheet textarea {
+  width: 100%; min-width: 0; margin: 4px 0 0; padding: 6px 7px;
+  color: var(--divine-ink); background: #171615;
+  border: 1px solid var(--divine-line); border-radius: 3px;
+  font-family: Arial, sans-serif; font-size: 13px;
+}
+.divine-sheet input:focus,
+.divine-sheet select:focus,
+.divine-sheet textarea:focus { border-color: var(--divine-accent); outline: none; }
+.divine-sheet input[type="number"] {
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+.divine-sheet input[type="number"]::-webkit-inner-spin-button,
+.divine-sheet input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.divine-sheet textarea { resize: vertical; }
+.divine-sheet .sheet-skill-summary { display: grid; gap: 5px; }
+.divine-sheet .sheet-skill-summary-repeat { margin: 0; padding: 0; border: 0; min-width: 0; }
+.divine-sheet .sheet-skill-summary-repeat .repcontainer { display: grid; gap: 5px; }
+.divine-sheet .sheet-skill-summary-repeat .repitem { margin: 0; }
+.divine-sheet .sheet-general .sheet-skill-summary-repeat .repcontrol,
+.divine-sheet .sheet-general .sheet-skill-summary-repeat .itemcontrol,
+.divine-sheet .sheet-general .sheet-skill-summary-repeat ~ .repcontrol,
+.divine-sheet .sheet-combat-skills .repcontrol,
+.divine-sheet .sheet-combat-skills .itemcontrol { display: none !important; }
+.divine-sheet .sheet-combat-skills .repitem:not(:has(.sheet-combat-skill-marker:checked)) {
+  display: none;
+}
+.divine-sheet .sheet-calculations .sheet-skill-main-repeat .repcontrol,
+.divine-sheet .sheet-calculations .sheet-skill-main-repeat ~ .repcontrol { display: flex !important; }
+.divine-sheet .sheet-skill-summary-header,
+.divine-sheet .sheet-skill-summary-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) 65px 75px minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+}
+.divine-sheet .sheet-skill-summary-header {
+  padding: 0 9px 5px;
+  color: var(--divine-muted);
+  font-size: 11px;
+  font-weight: 700;
+}
+.divine-sheet .sheet-skill-summary-row {
+  min-height: 31px;
+  padding: 4px 9px;
+  border: 1px solid var(--divine-line);
+  border-radius: 4px;
+  background: #191817;
+}
+.divine-sheet .sheet-skill-summary-row input {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 2px 3px;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--divine-ink);
+}
+.divine-sheet .sheet-skill-summary-row input[type="number"] { text-align: center; font-variant-numeric: tabular-nums; }
+.divine-sheet .sheet-skill-summary-roll { display: flex; align-items: center; justify-content: center; gap: 8px; min-width: 0; }
+.divine-sheet .sheet-skill-summary-roll input { flex: 1 1 auto; min-width: 0; }
+.divine-sheet .sheet-skill-summary-roll .sheet-dice-roll { flex: 0 0 24px; width: 24px; min-width: 24px; height: 24px; padding: 0; }
+.divine-sheet .sheet-skill-summary-row span:nth-child(2),
+.divine-sheet .sheet-skill-summary-row strong {
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.divine-sheet .sheet-skill-summary-empty {
+  padding: 8px 9px;
+  color: var(--divine-muted);
+  font-size: 12px;
+}
+@media (max-width: 520px) {
+  .divine-sheet .sheet-skill-summary-header,
+  .divine-sheet .sheet-skill-summary-row {
+    grid-template-columns: minmax(0, 1fr) 45px 55px minmax(0, .8fr);
+  }
+}
+.divine-sheet .sheet-magic-main-heading {
+  display: grid;
+  grid-template-columns: 90px minmax(0, 1fr) 120px;
+  gap: 9px;
+  align-items: end;
+}
+.divine-sheet .sheet-magic-main-values {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 132px), 1fr));
+  max-width: 700px;
+  align-items: end;
+  gap: 6px;
+  margin-top: 10px;
+}
+.divine-sheet .sheet-magic-main-values > .sheet-field { min-width: 0; }
+.divine-sheet .sheet-magic-main-values > .sheet-field > span[data-i18n] {
+  display: block;
+  margin: 0 0 2px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.divine-sheet .sheet-magic-main-values > .sheet-field > span[data-i18n="de-aktionspunkte"] {
+  white-space: nowrap;
+}
+.divine-sheet .sheet-magic-main-values > .sheet-field > input,
+.divine-sheet .sheet-magic-main-values > .sheet-field > select {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin-top: 0;
+}
+.divine-sheet .sheet-magic-total-field { display: block; color: var(--divine-muted); font-size: 11px; text-transform: uppercase; letter-spacing: .04em; }
+.divine-sheet .sheet-magic-total-field > span[data-i18n] { display: block; margin: 0 0 2px; }
+.divine-sheet .sheet-magic-total-roll { display: flex; align-items: center; gap: 8px; }
+.divine-sheet .sheet-magic-total-roll input[type="number"] { flex: 1 1 auto; min-width: 0; }
+.divine-sheet .sheet-magic-total-roll .sheet-dice-roll { flex: 0 0 25px; }
+.divine-sheet .sheet-sphere-strength-control > span[data-i18n] { display: block; margin: 0 0 2px; }
+.divine-sheet .sheet-sphere-strength-input { display: flex; align-items: end; gap: 8px; }
+.divine-sheet .sheet-sphere-strength-input > input[type="number"] { flex: 1 1 auto; min-width: 0; width: 0; margin-top: 0; }
+.divine-sheet .sheet-sphere-strength-input > .sheet-dice-roll { flex: 0 0 25px; }
+.divine-sheet .sheet-variant-force-controls { max-width: none; grid-template-columns: minmax(0, 1.4fr) minmax(75px, .6fr); }
+.divine-sheet .sheet-magic-usage-progress { display: block; min-height: 16px; margin-top: 5px; color: var(--divine-muted); font-size: 11px; }
+.divine-sheet .sheet-magic-usage-progress input { display: inline-block; width: 58px; min-width: 58px; margin: 0 3px; padding: 2px 4px; }
+.divine-sheet .sheet-roll20-variants {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  margin-top: 12px;
+}
+.divine-sheet .sheet-roll20-variants > h3 { grid-column: 1 / -1; }
+.divine-sheet .sheet-roll20-variants h3 { margin: 0 0 7px; color: #d7b574; font-size: 13px; }
+.divine-sheet .sheet-roll20-variants .sheet-magic-variant { min-width: 0; margin: 0; }
+.divine-sheet .sheet-roll20-variants .sheet-variant-toggle {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 0 0 7px;
+  color: #d7b574;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.divine-sheet .sheet-roll20-variants .sheet-variant-toggle .sheet-variant-open { width: auto; margin: 0; }
+.divine-sheet .sheet-variant-unlocked:not(:checked) + .sheet-variant-toggle { opacity: .55; pointer-events: none; }
+.divine-sheet .sheet-magic-variant-roll { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; align-items: end; margin-top: 8px; }
+.divine-sheet .sheet-magic-roll-controls {
+  display: grid;
+  grid-template-columns: minmax(140px, 1.5fr) minmax(65px, .65fr) minmax(145px, 1.3fr) minmax(105px, 1fr);
+  gap: 8px;
+  align-items: end;
+  margin-top: 8px;
+}
+.divine-sheet .sheet-roll20-variants .sheet-magic-variant-costs {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.divine-sheet .sheet-variant-unlocked,
+.divine-sheet .sheet-variant-open { display: none !important; }
+.divine-sheet .sheet-magic-variant-body { display: none; }
+.divine-sheet .sheet-variant-toggle:has(.sheet-variant-open:checked) + .sheet-magic-variant-body { display: block; }
+@media (max-width: 650px) {
+  .divine-sheet .sheet-magic-roll-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .divine-sheet .sheet-variant-force-controls { grid-template-columns: minmax(0, 1fr) 90px; }
+  .divine-sheet .sheet-magic-variant-roll { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.divine-sheet .sheet-magic-thresholds {
+  display: grid;
+  gap: 8px;
+  margin-top: 6px;
+}
+.divine-sheet .sheet-magic-threshold {
+  display: contents;
+}
+.divine-sheet .sheet-magic-threshold-heading {
+  display: contents;
+}
+.divine-sheet .sheet-magic-threshold-label {
+  display: none;
+}
+.divine-sheet .sheet-magic-toggle-variants {
+  display: none !important;
+}
+.divine-sheet .sheet-magic-threshold > .sheet-magic-variants {
+  padding: 0;
+}
+.divine-sheet .sheet-magic-thresholds {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: start;
+}
+.divine-sheet .sheet-magic-threshold > .sheet-magic-add-variant {
+  width: 100%;
+  white-space: normal;
+}
+.divine-sheet .sheet-magic-threshold > .sheet-magic-variants {
+  grid-column: 1 / -1;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+@media (max-width: 650px) {
+  .divine-sheet .sheet-magic-thresholds {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.divine-sheet .sheet-magic-threshold .sheet-magic-variant {
+  width: 100%;
+  min-width: 0;
+  margin-left: 0;
+  box-sizing: border-box;
+}
+.divine-sheet .sheet-magic-add-variant { flex: 0 0 auto; }
+.divine-sheet .sheet-magic-variant-controls { margin-top: 12px; }
+.divine-sheet .sheet-magic-add-buttons { display: flex; flex-wrap: wrap; gap: 6px; }
+.divine-sheet .sheet-magic-add-variant {
+  color: var(--divine-ink);
+  background: var(--divine-panel-2);
+  border: 1px solid var(--divine-line);
+  border-radius: 3px;
+  padding: 5px 9px;
+  font: 11px Arial, sans-serif;
+  cursor: pointer;
+}
+.divine-sheet .sheet-magic-add-variant:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+.divine-sheet .sheet-magic-variant {
+  margin: 10px 0 0 14px;
+  padding: 10px;
+  border-left: 3px solid var(--divine-accent);
+  border-radius: 3px;
+  background: var(--divine-panel-2);
+}
+.divine-sheet .sheet-magic-variant-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  color: #d7b574;
+  font-size: 13px;
+  font-weight: 700;
+}
+.divine-sheet .sheet-magic-variant-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) 85px 85px 85px;
+  gap: 8px;
+  align-items: end;
+}
+.divine-sheet .sheet-magic-shared-rank {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: var(--divine-muted);
+  font-size: 10px;
+  text-transform: uppercase;
+}
+.divine-sheet .sheet-magic-shared-rank strong {
+  display: block;
+  padding: 7px;
+  color: var(--divine-ink);
+  background: #171615;
+  border: 1px solid var(--divine-line);
+  border-radius: 3px;
+  text-align: center;
+  font-size: 13px;
+}
+.divine-sheet .sheet-magic-variant .sheet-magic-spheres { margin-top: 9px !important; }
+.divine-sheet .sheet-magic-variant-footer {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 9px;
+}
+.divine-sheet .sheet-magic-remove-variant {
+  border: 1px solid #c62828;
+  border-radius: 4px;
+  color: #c62828;
+  background: transparent;
+  cursor: pointer;
+  padding: 2px 7px;
+  font-size: 14px;
+}
+@media (max-width: 650px) {
+  .divine-sheet .sheet-magic-main-heading { grid-template-columns: 70px minmax(0, 1fr); }
+  .divine-sheet .sheet-magic-main-heading label:last-child { grid-column: 1 / -1; }
+  .divine-sheet .sheet-magic-variant-top { grid-template-columns: 1fr 1fr; }
+  .divine-sheet .sheet-magic-variant-footer { grid-template-columns: 1fr; }
+}
+.divine-sheet .sheet-magic-ability {
+  padding: 12px;
+  margin: 8px 0;
+  border: 1px solid var(--divine-line);
+  border-radius: 5px;
+  background: #191817;
+}
+.divine-sheet .sheet-magic-ability-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) repeat(4, minmax(65px, .7fr));
+  gap: 9px;
+  align-items: end;
+}
+.divine-sheet .sheet-magic-description { display: block; margin-top: 10px !important; }
+.divine-sheet input.sheet-magic-details-toggle {
+  width: auto;
+  margin: 8px 6px 8px 0;
+  vertical-align: middle;
+  cursor: pointer;
+}
+.divine-sheet .sheet-magic-details-caption,
+.divine-sheet label.sheet-spell-combat-check,
+.divine-sheet label.sheet-spell-combat-check > span {
+  font: inherit;
+  color: inherit;
+  vertical-align: middle;
+}
+.divine-sheet .sheet-hide-magic-variants:checked + .sheet-magic-details-caption + .sheet-roll20-variants {
+  display: none;
+}
+.divine-sheet .sheet-magic-details { display: none; }
+.divine-sheet .sheet-magic-details-toggle:checked + .sheet-magic-details-caption + .sheet-spell-combat-check + .sheet-magic-details {
+  display: block;
+}
+.divine-sheet .sheet-magic-spheres { margin-top: 10px !important; }
+.divine-sheet .sheet-magic-field-label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--divine-muted);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+.divine-sheet .sheet-magic-sphere-options {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 7px;
+}
+.divine-sheet .sheet-magic-sphere-options label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  border: 1px solid var(--divine-line);
+  border-radius: 3px;
+  color: var(--divine-ink);
+  background: var(--divine-panel-2);
+  font-size: 12px;
+}
+.divine-sheet .sheet-magic-sphere-options input {
+  width: auto;
+  margin: 0;
+}
+.divine-sheet .sheet-magic-sphere-options input.sheet-magic-sphere-value {
+  width: 30px;
+  min-width: 30px;
+  max-width: 30px;
+  margin-left: auto;
+  padding: 2px 3px;
+  border: 1px solid var(--divine-line);
+  border-radius: 3px;
+  background: #191817;
+  color: var(--divine-ink);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.divine-sheet .sheet-magic-sphere-options strong {
+  margin-left: auto;
+  min-width: 24px;
+  padding: 2px 6px;
+  border: 1px solid var(--divine-line);
+  border-radius: 3px;
+  background: #191817;
+  color: var(--divine-ink);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.divine-sheet .sheet-magic-ability-footer {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+  margin-top: 10px;
+}
+.divine-sheet .sheet-preview-add-magic-ability {
+  color: #201b14;
+  background: var(--divine-accent);
+  border: 1px solid #d0a967;
+  border-radius: 3px;
+  padding: 5px 10px;
+  margin: 6px 5px 0 0;
+  font: 11px Arial, sans-serif;
+  cursor: pointer;
+}
+@media (max-width: 650px) {
+  .divine-sheet .sheet-magic-ability-heading { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .divine-sheet .sheet-magic-sphere-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .divine-sheet .sheet-magic-ability-footer { grid-template-columns: 1fr; }
+}
+.divine-sheet .sheet-summary-list { display: grid; gap: 5px; }
+.divine-sheet .sheet-summary-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 31px;
+  padding: 4px 9px;
+  border: 1px solid var(--divine-line);
+  border-radius: 4px;
+  background: #191817;
+}
+.divine-sheet .sheet-healing-button { white-space: nowrap; padding: 5px 7px; font-size: 11px; }
+.divine-sheet .sheet-combat-healing .sheet-summary-row { display: grid; grid-template-columns: minmax(0, 1fr) auto 70px; gap: 8px; }
+.divine-sheet .sheet-combat-healing .sheet-summary-row > .sheet-linked-output { justify-self: end; }
+.divine-sheet .sheet-combat-healing .sheet-healing-wound-days > .sheet-linked-output { grid-column: 3; }
+.divine-sheet .sheet-summary-row strong {
+  min-width: 34px;
+  padding: 3px 7px;
+  border-radius: 3px;
+  background: #292623;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.divine-sheet .sheet-combat-initiative-value,
+.divine-sheet .sheet-combat-wounds-summary .sheet-summary-row,
+.divine-sheet .sheet-combat-defense-summary .sheet-summary-row:not(.sheet-combat-armor-row) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 42px 25px;
+  gap: 8px;
+}
+.divine-sheet .sheet-combat-defense-summary .sheet-summary-row:not(.sheet-combat-armor-row) > strong {
+  width: 42px;
+  min-width: 42px;
+  justify-self: end;
+}
+.divine-sheet .sheet-combat-initiative-value > .sheet-dice-roll,
+.divine-sheet .sheet-combat-wounds-summary .sheet-summary-row > .sheet-dice-roll,
+.divine-sheet .sheet-combat-defense-summary .sheet-summary-row:not(.sheet-combat-armor-row) > .sheet-dice-roll {
+  justify-self: end;
+}
+.divine-sheet .sheet-combat-armor-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+}
+.divine-sheet .sheet-combat-armor-values {
+  display: grid;
+  grid-template-columns: auto 34px auto 34px;
+  gap: 5px;
+  align-items: center;
+  color: var(--divine-muted);
+  font-size: 11px;
+}
+.divine-sheet .sheet-combat-armor-values strong {
+  justify-self: stretch;
+}
+.divine-sheet .sheet-combat-limit-value {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.divine-sheet .sheet-combat-limit-note {
+  align-items: flex-start;
+}
+.divine-sheet .sheet-combat-limit-note small {
+  max-width: 70%;
+  color: var(--divine-muted);
+  font-size: 11px;
+  line-height: 1.35;
+  text-align: right;
+}
+.divine-sheet .sheet-grid { display: grid; gap: 9px; }
+.divine-sheet .sheet-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.divine-sheet .sheet-grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.divine-sheet .sheet-karma-grid .sheet-field { text-align: center; }
+.divine-sheet .sheet-karma-grid .sheet-field input[type="number"] {
+  display: block;
+  width: 100%;
+  margin: 4px auto 0;
+  text-align: center;
+}
+.divine-sheet .sheet-experience-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 9px;
+}
+.divine-sheet .sheet-experience-grid > .sheet-field > span[data-i18n] {
+  display: block;
+  margin: 0 0 2px;
+}
+.divine-sheet .sheet-experience-grid > .sheet-field > input {
+  display: block;
+  width: 100%;
+  margin-top: 0;
+}
+@media (max-width: 850px) {
+  .divine-sheet .sheet-experience-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+  .divine-sheet .sheet-experience-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.divine-sheet .sheet-span-2 { grid-column: span 2; }
+.divine-sheet .sheet-value-list { display: grid; gap: 5px; }
+.divine-sheet .sheet-value-list label {
+  display: grid; grid-template-columns: 1fr 82px; align-items: center; gap: 8px;
+  color: var(--divine-ink); font-size: 13px;
+}
+.divine-sheet .sheet-value-list input { text-align: center; }
+.divine-sheet .sheet-pair { display: flex; align-items: center; gap: 5px; }
+.divine-sheet .sheet-pair span { color: var(--divine-muted); }
+.divine-sheet .sheet-check { display: flex; align-items: center; gap: 8px; margin-top: 10px; color: var(--divine-ink); }
+.divine-sheet .sheet-check input,
+.divine-sheet .sheet-language-row input[type="checkbox"] { width: auto; }
+.divine-sheet .sheet-table-wrap { overflow-x: auto; }
+.divine-sheet .sheet-sprint-unavailable,
+.divine-sheet .sheet-sprint-blocked[value="1"] + .sheet-table .sheet-sprint-distance { display: none; }
+.divine-sheet .sheet-sprint-blocked[value="1"] + .sheet-table .sheet-sprint-unavailable { display: inline; }
+
+.divine-sheet .sheet-armor-table { min-width: 1050px; table-layout: fixed; }
+.divine-sheet .sheet-armor-table th,
+.divine-sheet .sheet-armor-table td { text-align: center; }
+.divine-sheet .sheet-armor-table th:nth-child(1) { width: 75px; }
+.divine-sheet .sheet-armor-table th:nth-child(2) { width: 150px; }
+.divine-sheet .sheet-armor-table th:nth-child(3),
+.divine-sheet .sheet-armor-table th:nth-child(4),
+.divine-sheet .sheet-armor-table th:nth-child(5) { width: 65px; }
+.divine-sheet .sheet-armor-table th:nth-child(6) { width: 80px; }
+.divine-sheet .sheet-armor-table th:nth-child(7) { width: 90px; }
+.divine-sheet .sheet-armor-table th:nth-child(8) { width: 85px; }
+.divine-sheet .sheet-armor-table th:nth-child(9) { width: 220px; }
+.divine-sheet .sheet-armor-table th:nth-child(10) { width: 80px; }
+.divine-sheet .sheet-armor-table td input,
+.divine-sheet .sheet-armor-table td select { box-sizing: border-box; min-width: 0; width: 100%; padding: 5px 4px; text-align: center; }
+.divine-sheet .sheet-armor-table td:nth-child(2) input,
+.divine-sheet .sheet-armor-table td:nth-child(9) input { text-align: left; }
+.divine-sheet .sheet-armor-table .sheet-armor-location { font-weight: 700; text-align: left; white-space: nowrap; }
+
+.divine-sheet .sheet-table { width: 100%; border-collapse: collapse; }
+.divine-sheet .sheet-table th {
+  color: #d7b574; background: var(--divine-panel-2); text-align: left;
+  font-size: 11px; text-transform: uppercase; padding: 7px;
+}
+.divine-sheet .sheet-table td { border-top: 1px solid var(--divine-line); padding: 4px 5px; color: var(--divine-ink); font-size: 12px; }
+.divine-sheet .sheet-table td:first-child { min-width: 100px; }
+.divine-sheet .sheet-table input { margin: 0; min-width: 48px; }
+.divine-sheet .sheet-calculated-output {
+  display: block;
+  width: 100%;
+  min-width: 48px;
+  margin: 0;
+  padding: 5px 4px;
+  color: var(--divine-ink);
+  background: #171615;
+  border: 1px solid var(--divine-line);
+  border-radius: 3px;
+  text-align: center;
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+}
+.divine-sheet .sheet-repeat-row { display: grid; gap: 8px; align-items: end; padding: 8px 0; border-bottom: 1px solid var(--divine-line); }
+.divine-sheet .sheet-wound-row {
+  position: relative;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, .7fr) auto;
+  padding-right: 32px;
+}
+.divine-sheet .sheet-wound-row > .sheet-field,
+.divine-sheet .sheet-wound-row > .sheet-field > select,
+.divine-sheet .sheet-wound-row > .sheet-field > input { min-width: 0; }
+.divine-sheet .sheet-wound-row .sheet-wound-treated {
+  margin: 0;
+  padding-block: 6px;
+  white-space: nowrap;
+}
+.divine-sheet .sheet-wound-impact {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 4px;
+  padding: 8px 10px;
+  border-left: 3px solid var(--divine-accent);
+  background: var(--divine-panel-2);
+  color: var(--divine-ink);
+  font-size: 12px;
+  line-height: 1.4;
+}
+.divine-sheet .sheet-wound-impact strong { color: #d7b574; font-size: 11px; text-transform: uppercase; }
+.divine-sheet .sheet-critical-head-wound:not([value="1"]) + .sheet-head-wound-choice { display: none; }
+.divine-sheet .sheet-wound-note { margin: 0 0 8px; color: var(--divine-muted); font-size: 13px; line-height: 1.45; }
+.divine-sheet .sheet-wound-tracker,
+.divine-sheet .sheet-wound-tracker > fieldset {
+  border: 0;
+}
+.divine-sheet .sheet-wound-tracker > fieldset { margin: 0; padding: 0; min-width: 0; }
+.divine-sheet .sheet-language-row { grid-template-columns: minmax(0, 1fr) 75px 75px; }
+.divine-sheet .sheet-center { text-align: center; }
+.divine-sheet .sheet-center input { display: block; margin: 8px auto 0; }
+.divine-sheet .sheet-inventory-section .repeating_inventory {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.divine-sheet .sheet-inventory-header,
+.divine-sheet .sheet-inventory-row {
+  display: grid;
+  grid-template-columns: minmax(140px, 1.3fr) 80px 100px minmax(150px, 1.5fr) 25px;
+  gap: 8px;
+  align-items: end;
+}
+.divine-sheet .sheet-inventory-header {
+  padding: 0 9px 5px;
+  color: var(--divine-muted);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.divine-sheet .sheet-inventory-row {
+  min-width: 0;
+}
+.divine-sheet .sheet-inventory-row input {
+  min-width: 0;
+  width: 100%;
+}
+.divine-sheet .sheet-inventory-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 8px 0 0;
+  border-top: 1px solid var(--divine-line);
+  color: var(--divine-ink);
+  font-weight: 700;
+}
+.divine-sheet .sheet-inventory-total-value {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.divine-sheet .sheet-inventory-total-value > input {
+  width: 7em;
+  margin: 0;
+  text-align: right;
+}
+.divine-sheet .sheet-potion-bag .repeating_potionbag {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.divine-sheet .sheet-potion-row {
+  grid-template-columns: minmax(0, 1fr) 65px 65px;
+  min-width: 0;
+}
+.divine-sheet .sheet-potion-wide {
+  grid-column: 1 / -1;
+}
+.divine-sheet .sheet-potion-row > input[name="attr_potion_catalog"]:not([value="1"]) ~ .sheet-potion-computed,
+.divine-sheet .sheet-potion-row > input[name="attr_potion_catalog"][value="1"] ~ .sheet-potion-manual {
+  display: none;
+}
+.divine-sheet button.sheet-potion-apply {
+  grid-column: 1 / -1;
+  justify-self: start;
+  padding: 5px 10px;
+  border: 1px solid var(--divine-line);
+  border-radius: 4px;
+  color: var(--divine-ink);
+  background: var(--divine-panel-2);
+  cursor: pointer;
+}
+.divine-sheet button.sheet-potion-apply:hover {
+  border-color: var(--divine-accent);
+  background: #40382d;
+}
+.divine-sheet .sheet-potion-row > input[name="attr_potion_applicable"]:not([value="1"]) ~ .sheet-potion-apply {
+  display: none;
+}
+.divine-sheet .sheet-artifact-section .repeating_artifacts {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.divine-sheet .sheet-artifact-card {
+  position: relative;
+  padding: 8px 0 14px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--divine-line);
+}
+.divine-sheet .sheet-artifact-heading {
+  grid-template-columns: minmax(0, 1fr) 100px;
+  align-items: end;
+}
+.divine-sheet .sheet-artifact-description {
+  margin-top: 9px !important;
+}
+.divine-sheet .sheet-artifact-ranks {
+  display: grid;
+  gap: 8px;
+  margin-top: 9px;
+}
+.divine-sheet .sheet-artifact-rank[hidden] {
+  display: none;
+}
+.divine-sheet .sheet-artifact-card:has(select[name="attr_artifact_rank_count"] option[value="1"]:checked) [data-artifact-rank-section="2"],
+.divine-sheet .sheet-artifact-card:has(select[name="attr_artifact_rank_count"] option[value="1"]:checked) [data-artifact-rank-section="3"],
+.divine-sheet .sheet-artifact-card:has(select[name="attr_artifact_rank_count"] option[value="1"]:checked) [data-artifact-rank-section="4"],
+.divine-sheet .sheet-artifact-card:has(select[name="attr_artifact_rank_count"] option[value="1"]:checked) [data-artifact-rank-section="5"],
+.divine-sheet .sheet-artifact-card:has(select[name="attr_artifact_rank_count"] option[value="1"]:checked) [data-artifact-rank-section="6"],
+.divine-sheet .sheet-artifact-card:has(select[name="attr_artifact_rank_count"] option[value="2"]:checked) [data-artifact-rank-section="3"],
+.divine-sheet .sheet-artifact-card:has(select[name="attr_artifact_rank_count"] option[value="2"]:checked) [data-artifact-rank-section="4"],
+.divine-sheet .sheet-artifact-card:has(select[name="attr_artifact_rank_count"] option[value="2"]:checked) [data-artifact-rank-section="5"],
+.divine-sheet .sheet-artifact-card:has(select[name="attr_artifact_rank_count"] option[value="2"]:checked) [data-artifact-rank-section="6"],
+.divine-sheet .sheet-artifact-card:has(select[name="attr_artifact_rank_count"] option[value="3"]:checked) [data-artifact-rank-section="4"],
+.divine-sheet .sheet-artifact-card:has(select[name="attr_artifact_rank_count"] option[value="3"]:checked) [data-artifact-rank-section="5"],
+.divine-sheet .sheet-artifact-card:has(select[name="attr_artifact_rank_count"] option[value="3"]:checked) [data-artifact-rank-section="6"],
+.divine-sheet .sheet-artifact-card:has(select[name="attr_artifact_rank_count"] option[value="4"]:checked) [data-artifact-rank-section="5"],
+.divine-sheet .sheet-artifact-card:has(select[name="attr_artifact_rank_count"] option[value="4"]:checked) [data-artifact-rank-section="6"],
+.divine-sheet .sheet-artifact-card:has(select[name="attr_artifact_rank_count"] option[value="5"]:checked) [data-artifact-rank-section="6"] {
+  display: none;
+}
+.divine-sheet .sheet-artifact-rank textarea,
+.divine-sheet .sheet-artifact-description textarea {
+  box-sizing: border-box;
+  min-width: 0;
+  width: 100%;
+}
+.divine-sheet .sheet-skill-row { grid-template-columns: minmax(120px, 1.5fr) minmax(65px, .55fr) minmax(150px, 1.25fr) minmax(55px, .55fr) minmax(55px, .55fr) minmax(120px, 1.2fr) auto 25px; }
+.divine-sheet .sheet-mutation-card { padding: 8px 0; border-bottom: 1px solid var(--divine-line); }
+.divine-sheet .sheet-mutation-card > .sheet-field { margin-top: 8px !important; }
+.divine-sheet .sheet-row-roll {
+  color: #201b14; background: var(--divine-accent); border: 1px solid #d0a967;
+  border-radius: 3px; padding: 6px 9px; font-weight: bold; cursor: pointer;
+}
+.divine-sheet .repcontrol { margin-top: 7px; }
+.divine-sheet .repcontrol button {
+  color: #201b14; background: var(--divine-accent); border: 1px solid #d0a967;
+  border-radius: 3px; padding: 5px 10px; font-weight: bold;
+}
+.charsheet .repcontainer.editmode .itemcontrol { z-index: 10; }
+.divine-sheet .sheet-top-gap { margin-top: 10px; }
+.divine-sheet .sheet-note { color: var(--divine-muted); font-size: 12px; }
+@media (max-width: 850px) {
+  .divine-sheet .sheet-two-columns { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+  .divine-sheet .sheet-grid-2, .divine-sheet .sheet-grid-4 { grid-template-columns: 1fr 1fr; }
+  .divine-sheet .sheet-wound-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .divine-sheet .sheet-inventory-header { display: none; }
+  .divine-sheet .sheet-inventory-row { grid-template-columns: repeat(2, minmax(0, 1fr)) 25px; }
+  .divine-sheet .sheet-artifact-heading { grid-template-columns: minmax(0, 1fr) 80px; }
+  .divine-sheet .sheet-skill-row { grid-template-columns: 1fr 1fr; }
+  .divine-sheet .sheet-span-2 { grid-column: span 2; }
+}
+
+
+/* Mutationen: wiederholbare Einträge und einklappbare Beschreibung */
+.sheet-mutation-card {
+  border: none;
+  border-radius: 0;
+  padding: 0.75rem 0;
+  margin: 0.5rem 0;
+  min-width: 0;
+}
+.sheet-mutation-description {
+  margin-top: 0.65rem;
+}
+.sheet-mutation-description summary {
+  display: inline-block;
+  cursor: pointer;
+  color: var(--accent-color, #c9a45c);
+  border: 1px solid var(--border-color, #66543b);
+  border-radius: 4px;
+  padding: 0.35rem 0.6rem;
+  user-select: none;
+}
+.sheet-mutation-description[open] summary {
+  margin-bottom: 0.55rem;
+}
+.sheet-mutation-description textarea {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+
+/* Mutationen */
+.divine-sheet .sheet-grid-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.divine-sheet .sheet-mutation-card {
+  padding: 8px 0;
+  margin: 4px 0;
+  border-bottom: 1px solid var(--divine-line);
+  min-width: 0;
+}
+.divine-sheet .sheet-mutation-fields {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) 25px;
+  align-items: end;
+}
+.divine-sheet .sheet-mutation-description {
+  margin-top: 5px;
+}
+.divine-sheet .sheet-mutation-toggle {
+  display: inline-block;
+  cursor: pointer;
+  color: var(--divine-muted);
+  background: var(--divine-panel-2);
+  border: 1px solid var(--divine-line);
+  border-radius: 3px;
+  padding: 2px 7px;
+  font: 11px Arial, sans-serif;
+  text-transform: none;
+  letter-spacing: 0;
+  user-select: none;
+}
+.divine-sheet .sheet-mutation-toggle:hover {
+  color: #1c1915;
+  background: var(--divine-accent);
+}
+.divine-sheet .sheet-mutation-description[open] .sheet-mutation-toggle {
+  margin-bottom: 5px;
+}
+.divine-sheet .sheet-mutation-description textarea {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Roll20 erzeugt Add/Modify-Steuerungen für repeating_mutations automatisch.
+   Im Modify-Modus werden die einzelnen Einträge löschbar. */
+.divine-sheet .repcontrol {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  margin-top: 7px;
+}
+.divine-sheet .repcontrol button,
+.divine-sheet .repcontrol .repcontrol_add,
+.divine-sheet .repcontrol .repcontrol_edit,
+.divine-sheet .repcontrol .repcontrol_del {
+  color: #201b14;
+  background: var(--divine-accent);
+  border: 1px solid #d0a967;
+  border-radius: 3px;
+  padding: 3px 8px;
+  font: 11px Arial, sans-serif;
+  cursor: pointer;
+}
+@media (max-width: 520px) {
+  .divine-sheet .sheet-grid-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.sheet-preview-add-mutation,
+.sheet-preview-delete-mutation {
+  color: #201b14;
+  background: var(--divine-accent);
+  border: 1px solid #d0a967;
+  border-radius: 3px;
+  padding: 4px 8px;
+  margin: 5px 5px 0 0;
+  font: 11px Arial, sans-serif;
+  cursor: pointer;
+}
+
+.divine-sheet .sheet-modifier-table { display: grid; gap: 5px; }
+.divine-sheet .sheet-modifier-header,
+.divine-sheet .sheet-modifier-row {
+  display: grid;
+  grid-template-columns: minmax(100px, 1.5fr) repeat(5, minmax(42px, .65fr));
+  gap: 6px;
+  align-items: center;
+}
+.divine-sheet .sheet-modifier-header {
+  color: #d7b574;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: .03em;
+  padding: 0 2px 4px;
+}
+.divine-sheet .sheet-modifier-name { color: var(--divine-ink); font-size: 12px; }
+.divine-sheet .sheet-modifier-row input {
+  width: 100%; min-width: 0; margin: 0; padding: 5px 3px; text-align: center;
+}
+.divine-sheet .sheet-modifier-row input[readonly] {
+  background: #282521;
+  color: #d7b574;
+}
+.divine-sheet .sheet-attribute-derived { margin-top: 12px; }
+@media (max-width: 520px) {
+  .divine-sheet .sheet-modifier-header,
+  .divine-sheet .sheet-modifier-row {
+    grid-template-columns: minmax(88px, 1.25fr) repeat(5, minmax(32px, .6fr));
+    gap: 3px;
+  }
+  .divine-sheet .sheet-modifier-header { font-size: 9px; }
+  .divine-sheet .sheet-modifier-name { font-size: 11px; }
+  .divine-sheet .sheet-modifier-row input { padding: 4px 1px; font-size: 12px; }
+}
+
+.divine-sheet .sheet-preview-add-repeat,
+.divine-sheet .sheet-preview-delete-repeat {
+  color: #201b14;
+  background: var(--divine-accent);
+  border: 1px solid #d0a967;
+  border-radius: 3px;
+  padding: 4px 8px;
+  margin: 6px 5px 0 0;
+  font: 11px Arial, sans-serif;
+  cursor: pointer;
+}
+.divine-sheet .sheet-preview-delete-repeat {
+  background: var(--divine-panel-2);
+  color: var(--divine-ink);
+  border-color: var(--divine-line);
+}
+.divine-sheet .sheet-language-row,
+.divine-sheet .sheet-skill-row {
+  position: relative;
+}
+.divine-sheet .sheet-language-row .sheet-preview-delete-repeat,
+.divine-sheet .sheet-skill-row .sheet-preview-delete-repeat {
+  align-self: end;
+}
+
+.divine-sheet .sheet-preview-delete-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 15px;
+  height: 15px;
+  margin-left: 4px;
+  border: 1.5px solid #c62828;
+  border-radius: 50%;
+  color: #c62828;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  vertical-align: middle;
+  box-sizing: border-box;
+}
+
+
+
+
+
+
+
+.divine-sheet .sheet-preview-delete-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  justify-self: start;
+  align-self: end;
+  width: 25px;
+  height: 25px;
+  margin: 0 0 0 0;
+  padding: 0;
+  border: 1px solid #c62828;
+  border-radius: 4px;
+  color: #c62828;
+  background: transparent;
+  font: 700 16px/1 Arial, sans-serif;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+.divine-sheet .sheet-preview-delete-icon:hover {
+  color: #fff;
+  background: #c62828;
+}
+
+.divine-sheet .sheet-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+.divine-sheet .sheet-layout-row {
+  grid-column: 1 / -1;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+.divine-sheet .sheet-layout-two {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px;
+  align-items: stretch;
+}
+/* Die Grid-Spalten teilen bereits die Breite. Die Panels dürfen sie nicht nochmals halbieren. */
+.divine-sheet .sheet-layout-two > .sheet-combat-half {
+  width: 100%;
+}
+.divine-sheet .sheet-layout-row > .sheet-section {
+  min-width: 0;
+  height: 100%;
+  box-sizing: border-box;
+}
+.divine-sheet .sheet-character-notes {
+  display: flex;
+  flex-direction: column;
+}
+.divine-sheet .sheet-character-notes > textarea {
+  flex: 1 1 auto;
+  box-sizing: border-box;
+}
+.divine-sheet .sheet-notes-rolls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+.divine-sheet .sheet-layout-full > .sheet-section {
+  width: 100%;
+}
+.divine-sheet .sheet-skills-section {
+  border: 0;
+}
+.divine-sheet .sheet-skills-section fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+.divine-sheet .sheet-magic-section > fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+.divine-sheet .sheet-open-section {
+  border: 0;
+}
+.divine-sheet .sheet-open-section fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+.divine-sheet .sheet-layout-full {
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (max-width: 600px) {
+  .divine-sheet .sheet-layout-two {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .divine-sheet .sheet-layout-row > .sheet-section {
+    height: auto;
+  }
+}
+
+
+.divine-sheet .sheet-skill-attribute-field {
+  min-width: 0;
+}
+.divine-sheet .sheet-skill-attribute-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 52px;
+  align-items: end;
+  gap: 5px;
+}
+.divine-sheet .sheet-skill-attribute-controls select,
+.divine-sheet .sheet-skill-attribute-controls input {
+  box-sizing: border-box;
+  min-width: 0;
+  width: 100%;
+}
+@media (max-width: 850px) {
+  .divine-sheet .sheet-skill-row {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .divine-sheet .sheet-skill-row .sheet-row-roll,
+  .divine-sheet .sheet-skill-row .sheet-preview-delete-icon {
+    justify-self: start;
+  }
+}
+@media (max-width: 520px) {
+  .divine-sheet .sheet-skill-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+
+.divine-sheet .sheet-combat-half {
+  display: inline-block;
+  vertical-align: top;
+  width: calc(50% - 6px);
+  box-sizing: border-box;
+}
+@media (max-width: 600px) {
+  .divine-sheet .sheet-combat-half { width: 100%; }
+}
+
+.divine-sheet .sheet-damage-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.divine-sheet .sheet-damage-current-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.divine-sheet .sheet-damage-group {
+  min-width: 0;
+  border: 1px solid var(--divine-line);
+  border-radius: 5px;
+  padding: 8px;
+  background: var(--divine-panel-2);
+}
+.divine-sheet .sheet-damage-group h3 {
+  margin: 0 0 8px;
+  font-size: 0.95rem;
+  text-align: center;
+  color: var(--divine-ink);
+}
+.divine-sheet .sheet-damage-current {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 0;
+  margin: 0;
+  padding: 7px 9px;
+  color: var(--divine-muted);
+  font-size: 12px;
+  text-align: center;
+  border: 1px solid var(--divine-line);
+  border-radius: 4px;
+  background: #191817;
+}
+.divine-sheet .sheet-damage-current > .sheet-linked-output {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  font-size: 24px;
+  line-height: 1.2;
+}
+.divine-sheet .sheet-damage-cells {
+  display: grid;
+  grid-template-columns: repeat(3, 38px);
+  justify-content: center;
+  gap: 6px;
+}
+.divine-sheet .sheet-damage-cells input {
+  width: 38px;
+  height: 38px;
+  min-width: 0;
+  padding: 0;
+  text-align: center;
+  border: 1px solid var(--divine-line);
+  border-radius: 4px;
+  background: #191817;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+.divine-sheet .sheet-weapons-grid { min-width: 1390px; }
+.divine-sheet .sheet-weapons-repeat { min-width: 0; margin: 0; padding: 0; border: 0; }
+.divine-sheet .sheet-weapons-grid .repcontainer[data-groupname="repeating_weapons"],
+.divine-sheet .sheet-weapons-repeat .repcontainer { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.divine-sheet .sheet-weapons-grid .repitem { margin: 0; padding: 0; }
+.divine-sheet .sheet-weapons-header,
+.divine-sheet .sheet-weapons-row {
+  display: grid;
+  grid-template-columns: minmax(120px, 1.3fr) 100px minmax(85px, 1fr) 80px 64px 52px 72px repeat(5, 52px) 88px minmax(88px, 1.5fr);
+  gap: 8px;
+  align-items: end;
+}
+.divine-sheet .sheet-weapons-header {
+  padding: 0 0 8px;
+  color: var(--divine-muted);
+  font-size: 10px;
+  font-weight: 700;
+  text-align: center;
+  text-transform: uppercase;
+}
+.divine-sheet .sheet-weapon-ranged-heading { line-height: 1.05; }
+.divine-sheet .sheet-weapons-row { min-width: 0; align-items: center; }
+.divine-sheet .sheet-weapon-recoil { visibility: hidden; }
+.divine-sheet .sheet-weapon-ranged:checked ~ .sheet-weapon-recoil { visibility: visible; }
+.divine-sheet .sheet-weapons-row input[type="text"],
+.divine-sheet .sheet-weapons-row input[type="number"] {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: 32px;
+  margin: 0;
+  padding: 4px 6px;
+}
+.divine-sheet .sheet-weapons-row input[type="number"] { text-align: center; }
+.divine-sheet .sheet-weapons-row input.sheet-weapon-ranged { width: auto; justify-self: center; align-self: center; margin: 0; }
+.divine-sheet .sheet-weapon-total-cell { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.divine-sheet .sheet-weapon-total-cell > input[type="number"] { flex: 1 1 auto; width: 0; }
+.divine-sheet .sheet-weapon-total-cell > .sheet-dice-roll { flex: 0 0 22px; width: 22px; min-width: 22px; height: 22px; }
+.divine-sheet .sheet-weapons-fixed-row { clear: both; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--divine-line); }
+.divine-sheet .sheet-weapons-fixed-name { align-self: center; color: var(--divine-accent); font-weight: 700; }
+.divine-sheet .sheet-weapons-fixed-type { align-self: center; color: var(--divine-ink); text-align: center; }
+.divine-sheet .sheet-weapons-fixed-row input[readonly] { color: var(--divine-ink); font-weight: 700; }
+.divine-sheet .sheet-weapons-repeat .repcontrol { margin-top: 7px; }
+@media (max-width: 700px) {
+  .divine-sheet .sheet-damage-current-grid { grid-template-columns: 1fr; }
+  .divine-sheet .sheet-damage-grid { grid-template-columns: 1fr; }
+}
+
+/* Standalone preview adjustments */
+html, body {
+  margin: 0;
+  min-height: 100%;
+  background: #191817;
+}
+body {
+  padding: 12px;
+}
+.divine-sheet {
+  display: block;
+  width: 100%;
+  max-width: 1200px;
+  min-height: calc(100vh - 24px);
+  margin: 0 auto;
+}
+.sheet-layout-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.sheet-layout-top {
+  align-items: start;
+}
+@media (max-width: 760px) {
+  body { padding: 6px; }
+  .divine-sheet { padding: 8px; }
+  .sheet-layout-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.divine-sheet .sheet-steadfastness { clear: both; }
+.divine-sheet .sheet-steadfastness .sheet-check { visibility: hidden; }
+
+.divine-sheet .sheet-resistance-row { grid-template-columns: minmax(0, 1fr) 80px; }
+.divine-sheet .sheet-combat-defense-row { align-items: start; }
+.divine-sheet .sheet-combat-defense-row > .sheet-combat-defense-summary { height: auto; }
+.divine-sheet .sheet-combat-stack { display: grid; gap: 12px; min-width: 0; grid-template-columns: minmax(0, 1fr); }
+.divine-sheet .sheet-combat-stack > .sheet-section { margin-bottom: 0; }
+
+.divine-sheet .sheet-combat-initiative-value > .sheet-linked-output,
+.divine-sheet .sheet-combat-wounds-summary .sheet-summary-row > .sheet-linked-output,
+.divine-sheet .sheet-combat-defense-summary .sheet-summary-row:not(.sheet-combat-armor-row) > .sheet-linked-output {
+  width: 42px;
+  box-sizing: border-box;
+  text-align: right;
+}
+.divine-sheet input[type="number"] + button[type="roll"].sheet-dice-roll { margin: 0; }
+.divine-sheet .sheet-weapon-total-cell > input[type="number"],
+.divine-sheet .sheet-skill-summary-roll > input[type="number"],
+.divine-sheet .sheet-magic-total-roll > input[type="number"],
+.divine-sheet .sheet-sphere-strength-input > input[type="number"] {
+  text-align: right;
+  padding-right: 4px;
+  margin-right: 0;
+}
+.divine-sheet .sheet-mk-manual {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0 0;
+  color: #d7b574;
+  font-size: 12px;
+}
+.divine-sheet .sheet-mk-manual input[type="number"] {
+  width: 52px;
+  height: 38px;
+  padding: 0;
+  text-align: center;
+  border: 1px solid var(--divine-accent);
+  border-radius: 4px;
+  background: #40382d;
+  color: var(--divine-ink);
+}
+
+.divine-sheet .sheet-damage-current { justify-content: flex-start; }
+.divine-sheet .sheet-damage-current .sheet-condition {
+  display: none;
+  font-size: 13px;
+  font-weight: bold;
+  line-height: 1.3;
+  color: #d7b574;
+}
+.divine-sheet .sheet-condition-key[value="alive"] ~ .sheet-condition-alive,
+.divine-sheet .sheet-condition-key[value="bleeding"] ~ .sheet-condition-bleeding,
+.divine-sheet .sheet-condition-key[value="dead"] ~ .sheet-condition-dead,
+.divine-sheet .sheet-condition-key[value="unconscious"] ~ .sheet-condition-unconscious,
+.divine-sheet .sheet-condition-key[value="mild"] ~ .sheet-condition-mild,
+.divine-sheet .sheet-condition-key[value="dizzy"] ~ .sheet-condition-dizzy,
+.divine-sheet .sheet-condition-key[value="severe"] ~ .sheet-condition-severe,
+.divine-sheet .sheet-condition-key[value="both"] ~ .sheet-condition-bleeding,
+.divine-sheet .sheet-condition-key[value="both"] ~ .sheet-condition-unconscious { display: block; }
+.divine-sheet .sheet-damage-current .sheet-condition-alive { color: #afcc98; }
+.divine-sheet .sheet-damage-current .sheet-condition-bleeding,
+.divine-sheet .sheet-damage-current .sheet-condition-dead,
+.divine-sheet .sheet-damage-current .sheet-condition-severe { color: #ff9986; }
+
+.divine-sheet .sheet-character-level {
+  color: var(--divine-muted);
+  font-size: 11px;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.divine-sheet .sheet-character-level > .sheet-level-value {
+  display: block;
+  margin-top: 4px;
+  color: #d7b574;
+  font-size: 22px;
+  font-weight: bold;
+  line-height: 1.3;
+}
+.divine-sheet .sheet-combat-magic .repcontrol,
+.divine-sheet .sheet-combat-magic .itemcontrol,
+.divine-sheet .sheet-combat-magic .sheet-spell-marker,
+.divine-sheet .sheet-combat-magic .sheet-spell-unlocked,
+.divine-sheet .sheet-spell-marker:not(:checked) ~ .sheet-combat-spell-row,
+.divine-sheet .sheet-spell-unlocked:not(:checked) ~ .sheet-combat-spell-row {
+  display: none !important;
+}
+.divine-sheet .sheet-combat-magic .repitem { margin: 0; padding: 0; }
+.divine-sheet .sheet-combat-spell-row {
+  display: grid;
+  grid-template-columns: minmax(120px, 1.6fr) 52px minmax(140px, 1.25fr) 65px minmax(145px, 1.2fr) minmax(100px, 1fr);
+  align-items: end;
+  gap: 10px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--divine-line);
+}
+.divine-sheet .sheet-combat-spell-row > .sheet-field {
+  min-width: 0;
+  color: var(--divine-muted);
+  font-size: 11px;
+  text-transform: uppercase;
+}
+.divine-sheet .sheet-spell-name {
+  align-self: center;
+  overflow-wrap: anywhere;
+  color: #d7b574;
+  font-weight: bold;
+}
+.divine-sheet .sheet-spell-name small {
+  display: block;
+  color: var(--divine-muted);
+  font-weight: normal;
+  margin-top: 3px;
+}
+.divine-sheet label.sheet-spell-combat-check { display: inline-flex; width: auto; margin: 8px 0 8px 16px; cursor: pointer; }
+@media (max-width: 760px) {
+  .divine-sheet .sheet-combat-spell-row { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
+
+}
+
+.divine-sheet .sheet-spell-rank { text-align: center; }
+.divine-sheet .sheet-spell-rank > .sheet-linked-output { display: block; width: 100%; margin: 4px auto 0; color: var(--divine-ink); }
