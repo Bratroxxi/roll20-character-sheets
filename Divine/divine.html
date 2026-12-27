@@ -1128,6 +1128,7 @@
             <div class="sheet-field sheet-magic-total-field"><span data-i18n="de-gesamtrang">Gesamtrang</span><div class="sheet-magic-total-roll"><input type="number" name="attr_magic_ability_total_rank" value="0" readonly><button type="action" name="act_magic-ability" class="sheet-dice-roll" title="Probe" aria-label="Probe">t</button></div><input type="hidden" name="attr_magic_ability_formula"><input type="hidden" name="attr_magic_ability_sphere_test_extra_0_formula"><input type="hidden" name="attr_magic_ability_sphere_test_extra_1_formula"><input type="hidden" name="attr_magic_ability_sphere_test_extra_2_formula"><input type="hidden" name="attr_magic_ability_sphere_test_extra_3_formula"><input type="hidden" name="attr_magic_ability_sphere_test_extra_4_formula"><input type="hidden" name="attr_magic_ability_sphere_test_extra_5_formula"><input type="hidden" name="attr_magic_ability_sphere_test_extra_6_formula"><input type="hidden" name="attr_magic_ability_sphere_test_extra_7_formula"><input type="hidden" name="attr_magic_ability_sphere_test_extra_8_formula"><input type="hidden" name="attr_magic_ability_sphere_test_extra_9_formula"><input type="hidden" name="attr_magic_ability_sphere_test_extra_10_formula"><input type="hidden" name="attr_magic_ability_sphere_test_extra_11_formula"><input type="hidden" name="attr_magic_ability_sphere_test_extra_12_formula"><input type="hidden" name="attr_magic_ability_sphere_test_extra_13_formula"><input type="hidden" name="attr_magic_ability_sphere_test_extra_14_formula"><input type="hidden" name="attr_magic_ability_sphere_test_extra_15_formula"><input type="hidden" name="attr_magic_ability_sphere_test_extra_16_formula"><input type="hidden" name="attr_magic_ability_sphere_test_extra_17_formula"><input type="hidden" name="attr_magic_ability_sphere_test_extra_18_formula"><input type="hidden" name="attr_magic_ability_sphere_test_extra_19_formula"><input type="hidden" name="attr_magic_ability_sphere_test_extra_20_formula"></div>
           </div>
           <input type="checkbox" class="sheet-magic-details-toggle" name="attr_magic_ability_details_open" value="1" checked aria-label="Details anzeigen" data-i18n-aria-label="de-details-anzeigen"><span class="sheet-magic-details-caption" data-i18n="de-details-anzeigen">Details anzeigen</span> <label class="sheet-check sheet-spell-combat-check"><input type="checkbox" name="attr_magic_ability_combat" value="1"><span data-i18n="de-kampffahigkeit">Kampff&#228;higkeit</span></label>
+          <label class="sheet-check sheet-spell-combat-check"><input type="checkbox" name="attr_magic_ability_no_level_up" value="1"><span data-i18n="de-kein-auto-aufstieg">Kein Auto-Aufstieg</span></label>
           <div class="sheet-magic-details">
             <label class="sheet-field sheet-magic-description"><span data-i18n="de-beschreibung-der-hauptfahigkeit">Beschreibung der Hauptf&#228;higkeit</span>
               <textarea name="attr_magic_ability_description" rows="3" placeholder="Beschreibung der Fähigkeit" data-i18n-placeholder="de-beschreibung-der-fahigkeit"></textarea>
@@ -2349,7 +2350,7 @@
     var totalKey = p + variant + (variantThreshold ? "total" : "total_rank"), nameKey = p + variant + "name";
     var mkCostKey = variantThreshold ? p + variant + "mk" : p + "magic_ability_mk_cost";
     var sphereField = function (s) { return p + variant + (variantThreshold ? "sphere_" + s : "sphere_" + s); };
-    var keys = [actionKey, forceModeKey, forceKey, mkCostKey, "damage_magic_1", "damage_forcepool_1", "magic_level", p + "magic_ability_rank", p + "magic_ability_value", p + "magic_ability_uses"].concat(spheres.map(sphereField), spheres.reduce(function (all, s) { return all.concat(["use_" + s + "_current", "use_" + s + "_total"]); }, []), ["contamination"]);
+    var keys = [actionKey, forceModeKey, forceKey, mkCostKey, "damage_magic_1", "damage_forcepool_1", "magic_level", p + "magic_ability_rank", p + "magic_ability_value", p + "magic_ability_uses", p + "magic_ability_no_level_up"].concat(spheres.map(sphereField), spheres.reduce(function (all, s) { return all.concat(["use_" + s + "_current", "use_" + s + "_total"]); }, []), ["contamination"]);
     getAttrs([totalKey, nameKey, forceModeKey, forceKey, "wound_torso_penalty"], function (a) {
       var abilityName = String(a[nameKey] || "").replace(/[{}]/g, "").trim() || "Magische Fähigkeit";
       var total = number(a, totalKey) - number(a, "wound_torso_penalty");
@@ -2376,7 +2377,10 @@
           });
           if (a[actionKey] !== "Passiv") out.contamination = number(a, "contamination") + 1;
           var rank = number(a, p + "magic_ability_rank"), uses = number(a, p + "magic_ability_uses") + 1, threshold = rank * number(a, p + "magic_ability_value"), maxRank = Math.max(0, number(a, "magic_level") * 3);
-          if (rank < maxRank && threshold > 0 && uses >= threshold) { out[p + "magic_ability_rank"] = rank + 1; out[p + "magic_ability_uses"] = 0; }
+          if (a[p + "magic_ability_no_level_up"] !== "1" && rank < maxRank && threshold > 0 && uses >= threshold) {
+            out[p + "magic_ability_rank"] = rank + 1;
+            out[p + "magic_ability_uses"] = 0;
+          }
           else out[p + "magic_ability_uses"] = uses;
           setAttrsForExistingRows("magicabilities", out, {silent: true}, recalcMagicAbilities);
         });

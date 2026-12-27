@@ -638,7 +638,7 @@
   display: none;
 }
 .divine-sheet .sheet-magic-details { display: none; }
-.divine-sheet .sheet-magic-details-toggle:checked + .sheet-magic-details-caption + .sheet-spell-combat-check + .sheet-magic-details {
+.divine-sheet input[name="attr_magic_ability_details_open"]:checked ~ .sheet-magic-details {
   display: block;
 }
 .divine-sheet .sheet-magic-spheres { margin-top: 10px !important; }
