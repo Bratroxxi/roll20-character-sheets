@@ -1908,23 +1908,26 @@
       var rows = ids.map(function (id) { return "repeating_inventory_" + id + "_inventory_"; });
       getSectionIDs("repeating_potionbag", function (potionIds) {
         potionIds.forEach(function (id) { rows.push("repeating_potionbag_" + id + "_potion_"); });
-        calculateWeight(rows);
+        getSectionIDs("repeating_weapons", function (weaponIds) {
+          var weaponFields = weaponIds.map(function (id) { return "repeating_weapons_" + id + "_weapon_weight"; });
+          calculateWeight(rows, armorWeightFields.concat(weaponFields));
+        });
       });
     });
-    function calculateWeight(rows) {
+    function calculateWeight(rows, equipmentFields) {
       var keys = rows.reduce(function (fields, row) {
         return fields.concat([row + "quantity", row + "weight"]);
-      }, armorWeightFields.slice());
+      }, equipmentFields.slice());
       getAttrs(keys, function (attrs) {
         if (request !== inventoryWeightRequest) return;
-        var armorWeight = armorWeightFields.reduce(function (sum, field) {
+        var equipmentWeight = equipmentFields.reduce(function (sum, field) {
           return sum + number(attrs, field);
         }, 0);
         var inventoryWeight = rows.reduce(function (sum, row) {
           var quantity = parseFloat(attrs[row + "quantity"]);
           return sum + (isNaN(quantity) ? 1 : quantity) * number(attrs, row + "weight");
         }, 0);
-        setAttrs({inventory_total_weight: Math.round((armorWeight + inventoryWeight) * 1000000) / 1000000}, {silent: true});
+        setAttrs({inventory_total_weight: Math.round((equipmentWeight + inventoryWeight) * 1000000) / 1000000}, {silent: true});
       });
     }
   }
@@ -2274,6 +2277,7 @@
   on("change:repeating_potionbag:potion_type change:repeating_potionbag:potion_level change:repeating_potionbag:potion_name", recalcPotionBag);
   on("sheet:opened change:repeating_inventory:inventory_quantity change:repeating_inventory:inventory_weight remove:repeating_inventory", recalcInventoryWeight);
   on("change:repeating_potionbag:potion_quantity change:repeating_potionbag:potion_weight remove:repeating_potionbag", recalcInventoryWeight);
+  on("change:repeating_weapons:weapon_weight remove:repeating_weapons", recalcInventoryWeight);
   on(armorWeightFields.map(function (field) { return "change:" + field; }).join(" "), recalcInventoryWeight);
   on("sheet:opened", recalcMagicAbilities);
   on("sheet:opened", recalcSkills);
