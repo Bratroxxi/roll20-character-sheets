@@ -1591,6 +1591,12 @@ body {
 .divine-sheet .sheet-steadfastness { clear: both; }
 .divine-sheet .sheet-steadfastness .sheet-check { visibility: hidden; }
 
+.divine-sheet h3[data-i18n="de-resistenzen"] {
+  margin: 12px 0 6px;
+  color: #f0d39a;
+  font: bold 16px/1.35 Georgia, "Times New Roman", serif;
+  text-shadow: none;
+}
 .divine-sheet .sheet-resistance-row { grid-template-columns: minmax(0, 1fr) 80px; }
 .divine-sheet .sheet-combat-defense-row { align-items: start; }
 .divine-sheet .sheet-combat-defense-row > .sheet-combat-defense-summary { height: auto; }
