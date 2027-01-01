@@ -69,7 +69,7 @@
                   <input type="number" name="attr_skill_rank" readonly>
                   <div class="sheet-skill-summary-roll">
                     <input type="number" name="attr_skill_total" readonly>
-                    <button type="roll" name="roll_skill" class="sheet-dice-roll" title="Fertigkeit würfeln" aria-label="Fertigkeit würfeln" value="&{template:default} {{name=@{skill_name}}} {{Wurf=[[ @{skill_total_stage_query} ]]}}"></button>
+                    <button type="roll" name="roll_skill" class="sheet-dice-roll" title="Fertigkeit würfeln" aria-label="Fertigkeit würfeln" value="&{template:divine} {{name=@{skill_name}}} {{wurf=[[ @{skill_total_stage_query} ]]}}"></button>
                   </div>
                   <input type="text" name="attr_skill_notes" readonly>
                 </div>
@@ -593,12 +593,12 @@
     <div class="sheet-section sheet-combat-attribute-strip">
       <h2><span data-i18n="de-attribute">Attribute</span></h2>
       <div class="sheet-combat-attribute-row">
-        <div class="sheet-combat-attribute"><span><span data-i18n="de-geschicklichkeit">Geschicklichkeit</span></span><input type="number" class="sheet-linked-output" name="attr_dexterity" readonly><button type="roll" name="roll_quick_dexterity_0" class="sheet-dice-roll" value="&{template:default} {{name=dexterity}} {{Wurf=[[ @{dexterity_stage_query} ]]}}"></button></div>
-        <div class="sheet-combat-attribute"><span><span data-i18n="de-starke">St&#228;rke</span></span><input type="number" class="sheet-linked-output" name="attr_strength" readonly><button type="roll" name="roll_quick_strength_0" class="sheet-dice-roll" value="&{template:default} {{name=strength}} {{Wurf=[[ @{strength_stage_query} ]]}}"></button></div>
-        <div class="sheet-combat-attribute"><span><span data-i18n="de-konstitution">Konstitution</span></span><input type="number" class="sheet-linked-output" name="attr_constitution" readonly><button type="roll" name="roll_quick_constitution_0" class="sheet-dice-roll" value="&{template:default} {{name=constitution}} {{Wurf=[[ @{constitution_stage_query} ]]}}"></button></div>
-        <div class="sheet-combat-attribute"><span><span data-i18n="de-wahrnehmung">Wahrnehmung</span></span><input type="number" class="sheet-linked-output" name="attr_perception" readonly><button type="roll" name="roll_quick_perception_0" class="sheet-dice-roll" value="&{template:default} {{name=perception}} {{Wurf=[[ @{perception_stage_query} ]]}}"></button></div>
-        <div class="sheet-combat-attribute"><span><span data-i18n="de-willenskraft">Willenskraft</span></span><input type="number" class="sheet-linked-output" name="attr_willpower" readonly><button type="roll" name="roll_quick_willpower_0" class="sheet-dice-roll" value="&{template:default} {{name=willpower}} {{Wurf=[[ @{willpower_stage_query} ]]}}"></button></div>
-        <div class="sheet-combat-attribute"><span><span data-i18n="de-charisma">Charisma</span></span><input type="number" class="sheet-linked-output" name="attr_charisma" readonly><button type="roll" name="roll_quick_charisma_0" class="sheet-dice-roll" value="&{template:default} {{name=charisma}} {{Wurf=[[ @{charisma_stage_query} ]]}}"></button></div>
+        <div class="sheet-combat-attribute"><span><span data-i18n="de-geschicklichkeit">Geschicklichkeit</span></span><input type="number" class="sheet-linked-output" name="attr_dexterity" readonly><button type="roll" name="roll_quick_dexterity_0" class="sheet-dice-roll" value="&{template:divine} {{name=dexterity}} {{wurf=[[ @{dexterity_stage_query} ]]}}"></button></div>
+        <div class="sheet-combat-attribute"><span><span data-i18n="de-starke">St&#228;rke</span></span><input type="number" class="sheet-linked-output" name="attr_strength" readonly><button type="roll" name="roll_quick_strength_0" class="sheet-dice-roll" value="&{template:divine} {{name=strength}} {{wurf=[[ @{strength_stage_query} ]]}}"></button></div>
+        <div class="sheet-combat-attribute"><span><span data-i18n="de-konstitution">Konstitution</span></span><input type="number" class="sheet-linked-output" name="attr_constitution" readonly><button type="roll" name="roll_quick_constitution_0" class="sheet-dice-roll" value="&{template:divine} {{name=constitution}} {{wurf=[[ @{constitution_stage_query} ]]}}"></button></div>
+        <div class="sheet-combat-attribute"><span><span data-i18n="de-wahrnehmung">Wahrnehmung</span></span><input type="number" class="sheet-linked-output" name="attr_perception" readonly><button type="roll" name="roll_quick_perception_0" class="sheet-dice-roll" value="&{template:divine} {{name=perception}} {{wurf=[[ @{perception_stage_query} ]]}}"></button></div>
+        <div class="sheet-combat-attribute"><span><span data-i18n="de-willenskraft">Willenskraft</span></span><input type="number" class="sheet-linked-output" name="attr_willpower" readonly><button type="roll" name="roll_quick_willpower_0" class="sheet-dice-roll" value="&{template:divine} {{name=willpower}} {{wurf=[[ @{willpower_stage_query} ]]}}"></button></div>
+        <div class="sheet-combat-attribute"><span><span data-i18n="de-charisma">Charisma</span></span><input type="number" class="sheet-linked-output" name="attr_charisma" readonly><button type="roll" name="roll_quick_charisma_0" class="sheet-dice-roll" value="&{template:divine} {{name=charisma}} {{wurf=[[ @{charisma_stage_query} ]]}}"></button></div>
         <div class="sheet-combat-attribute"><span><span data-i18n="de-magiestufe">Magiestufe</span></span><input type="number" class="sheet-linked-output" name="attr_level" readonly></div>
         <div class="sheet-combat-attribute"><span><span data-i18n="de-forcepool">Forcepool</span></span><input type="number" class="sheet-linked-output" name="attr_forcepool" readonly></div>
       </div>
@@ -611,10 +611,10 @@
       <div class="sheet-section sheet-combat-defense-summary">
         <h2><span data-i18n="de-verteidigung">Verteidigung</span></h2>
         <div class="sheet-summary-list">
-          <div class="sheet-summary-row"><span><span data-i18n="de-korperliche-widerstandskraft-nahkampf">K&#246;rperliche Widerstandskraft (Nahkampf)</span></span><input type="number" class="sheet-linked-output" name="attr_defense_kw_melee_total" readonly><button type="roll" name="roll_combat_defense_kw_melee" class="sheet-dice-roll" value="&{template:default} {{name=kw_melee}} {{Wurf=[[ @{defense_kw_melee_stage_query} ]]}}"></button></div>
-          <div class="sheet-summary-row"><span><span data-i18n="de-korperliche-widerstandskraft-fernkampf">K&#246;rperliche Widerstandskraft (Fernkampf)</span></span><input type="number" class="sheet-linked-output" name="attr_defense_kw_ranged_total" readonly><button type="roll" name="roll_combat_defense_kw_ranged" class="sheet-dice-roll" value="&{template:default} {{name=kw_ranged}} {{Wurf=[[ @{defense_kw_ranged_stage_query} ]]}}"></button></div>
-          <div class="sheet-summary-row"><span><span data-i18n="de-magische-widerstandskraft">Magische Widerstandskraft</span></span><input type="number" class="sheet-linked-output" name="attr_defense_mw_total" readonly><button type="roll" name="roll_combat_defense_mw" class="sheet-dice-roll" value="&{template:default} {{name=mw}} {{Wurf=[[ @{defense_mw_stage_query} ]]}}"></button></div>
-          <div class="sheet-summary-row"><span><span data-i18n="de-soziale-widerstandskraft">Soziale Widerstandskraft</span></span><input type="number" class="sheet-linked-output" name="attr_defense_sw_total" readonly><button type="roll" name="roll_combat_defense_sw" class="sheet-dice-roll" value="&{template:default} {{name=sw}} {{Wurf=[[ @{defense_sw_stage_query} ]]}}"></button></div>
+          <div class="sheet-summary-row"><span><span data-i18n="de-korperliche-widerstandskraft-nahkampf">K&#246;rperliche Widerstandskraft (Nahkampf)</span></span><input type="number" class="sheet-linked-output" name="attr_defense_kw_melee_total" readonly><button type="roll" name="roll_combat_defense_kw_melee" class="sheet-dice-roll" value="&{template:divine} {{name=kw_melee}} {{wurf=[[ @{defense_kw_melee_stage_query} ]]}}"></button></div>
+          <div class="sheet-summary-row"><span><span data-i18n="de-korperliche-widerstandskraft-fernkampf">K&#246;rperliche Widerstandskraft (Fernkampf)</span></span><input type="number" class="sheet-linked-output" name="attr_defense_kw_ranged_total" readonly><button type="roll" name="roll_combat_defense_kw_ranged" class="sheet-dice-roll" value="&{template:divine} {{name=kw_ranged}} {{wurf=[[ @{defense_kw_ranged_stage_query} ]]}}"></button></div>
+          <div class="sheet-summary-row"><span><span data-i18n="de-magische-widerstandskraft">Magische Widerstandskraft</span></span><input type="number" class="sheet-linked-output" name="attr_defense_mw_total" readonly><button type="roll" name="roll_combat_defense_mw" class="sheet-dice-roll" value="&{template:divine} {{name=mw}} {{wurf=[[ @{defense_mw_stage_query} ]]}}"></button></div>
+          <div class="sheet-summary-row"><span><span data-i18n="de-soziale-widerstandskraft">Soziale Widerstandskraft</span></span><input type="number" class="sheet-linked-output" name="attr_defense_sw_total" readonly><button type="roll" name="roll_combat_defense_sw" class="sheet-dice-roll" value="&{template:divine} {{name=sw}} {{wurf=[[ @{defense_sw_stage_query} ]]}}"></button></div>
           <div class="sheet-summary-row sheet-combat-armor-row">
             <span><span data-i18n="de-physische-panzerung">Physische Panzerung</span></span>
             <span class="sheet-combat-armor-values"><span><span data-i18n="de-naturlich">Nat&#252;rlich</span></span><input type="number" class="sheet-linked-output" name="attr_armor_physical_base" readonly><span><span data-i18n="de-gesamt">Gesamt</span></span><input type="number" class="sheet-linked-output" name="attr_armor_physical_total" readonly></span>
@@ -669,7 +669,7 @@
           <h2><span data-i18n="de-initiative">Initiative</span></h2>
           <div class="sheet-combat-initiative-value">
             <span><span data-i18n="de-gesamt">Gesamt</span></span>
-            <input type="number" class="sheet-linked-output" name="attr_initiative_total" readonly><button type="roll" name="roll_combat_initiative" class="sheet-dice-roll" value="&{template:default} {{name=Initiative}} {{Wurf=[[ @{initiative_stage_query} ]]}}"></button>
+            <input type="number" class="sheet-linked-output" name="attr_initiative_total" readonly><button type="roll" name="roll_combat_initiative" class="sheet-dice-roll" value="&{template:divine} {{name=Initiative}} {{wurf=[[ @{initiative_stage_query} ]]}}"></button>
           </div>
         </div>
         <div class="sheet-section sheet-combat-wounds-summary">
@@ -678,7 +678,7 @@
             <div class="sheet-summary-row"><span><span data-i18n="de-verwundungsschwelle">Verwundungsschwelle</span></span><input type="number" class="sheet-linked-output" name="attr_wound_injury_total" readonly></div>
             <div class="sheet-summary-row"><span><span data-i18n="de-todesschwelle">Todesschwelle</span></span><input type="number" class="sheet-linked-output" name="attr_wound_death_total" readonly></div>
             <div class="sheet-summary-row"><span><span data-i18n="de-standhaftigkeit">Standhaftigkeit</span></span><input type="number" class="sheet-linked-output" name="attr_wound_knockdown_total" readonly>
-              <button type="roll" name="roll_combat_standhaftigkeit" class="sheet-dice-roll" title="Standhaftigkeit würfeln" aria-label="Standhaftigkeit würfeln" data-i18n-title="de-standhaftigkeit-wurfeln" data-i18n-aria-label="de-standhaftigkeit-wurfeln" value="&{template:default} {{name=Standhaftigkeit}} {{Wurf=[[ @{wound_knockdown_stage_query} ]]}}"></button>
+              <button type="roll" name="roll_combat_standhaftigkeit" class="sheet-dice-roll" title="Standhaftigkeit würfeln" aria-label="Standhaftigkeit würfeln" data-i18n-title="de-standhaftigkeit-wurfeln" data-i18n-aria-label="de-standhaftigkeit-wurfeln" value="&{template:divine} {{name=Standhaftigkeit}} {{wurf=[[ @{wound_knockdown_stage_query} ]]}}"></button>
               <input type="hidden" name="attr_wound_knockdown_stage_query">
             </div>
           </div>
@@ -818,7 +818,7 @@
               <input type="number" name="attr_skill_rank" readonly>
               <div class="sheet-skill-summary-roll">
                 <input type="number" name="attr_skill_total" readonly>
-                <button type="roll" name="roll_combat_skill" class="sheet-dice-roll" title="Fertigkeit würfeln" aria-label="Fertigkeit würfeln" value="&{template:default} {{name=@{skill_name}}} {{Wurf=[[ @{skill_total_stage_query} ]]}}"></button>
+                <button type="roll" name="roll_combat_skill" class="sheet-dice-roll" title="Fertigkeit würfeln" aria-label="Fertigkeit würfeln" value="&{template:divine} {{name=@{skill_name}}} {{wurf=[[ @{skill_total_stage_query} ]]}}"></button>
               </div>
               <input type="text" name="attr_skill_notes" readonly>
             </div>
@@ -839,7 +839,7 @@
             <input type="hidden" name="attr_weapon_beast_slot">
             <div class="sheet-weapons-row">
               <input type="text" name="attr_weapon_name" aria-label="Waffenname" data-i18n-aria-label="de-waffenname">
-              <div class="sheet-weapon-total-cell"><input type="number" name="attr_weapon_total" readonly aria-label="Waffengesamt" data-i18n-aria-label="de-waffengesamt"><button type="roll" name="roll_weapon_total" class="sheet-dice-roll" title="Waffe würfeln" data-i18n-title="de-waffe-wurfeln" aria-label="Waffe würfeln" data-i18n-aria-label="de-waffe-wurfeln" value="&{template:default} {{name=@{weapon_name}}} {{Wurf=[[ @{weapon_total_formula} ]]}}"></button></div>
+              <div class="sheet-weapon-total-cell"><input type="number" name="attr_weapon_total" readonly aria-label="Waffengesamt" data-i18n-aria-label="de-waffengesamt"><button type="roll" name="roll_weapon_total" class="sheet-dice-roll" title="Waffe würfeln" data-i18n-title="de-waffe-wurfeln" aria-label="Waffe würfeln" data-i18n-aria-label="de-waffe-wurfeln" value="&{template:divine} {{name=@{weapon_name}}} {{wurf=[[ @{weapon_total_formula} ]]}}"></button></div>
               <input type="text" name="attr_weapon_type" aria-label="Waffenart" data-i18n-aria-label="de-waffenart">
               <input type="checkbox" class="sheet-weapon-ranged" name="attr_weapon_ranged" value="1" aria-label="Fernkampfwaffe" data-i18n-aria-label="de-fernkampfwaffe">
               <input type="number" name="attr_weapon_base" aria-label="Waffengrundwert" data-i18n-aria-label="de-waffengrundwert">
@@ -857,7 +857,7 @@
           </fieldset>
           <div class="sheet-weapons-row sheet-weapons-fixed-row">
             <span class="sheet-weapons-fixed-name" data-i18n="de-schadensbonus">Schadensbonus</span>
-            <div class="sheet-weapon-total-cell"><input type="number" name="attr_damage_bonus_total" readonly aria-label="Schadensbonus Gesamt" data-i18n-aria-label="de-schadensbonus-gesamt"><button type="roll" name="roll_damage_bonus" class="sheet-dice-roll" title="Schadensbonus würfeln" data-i18n-title="de-schadensbonus-wurfeln" aria-label="Schadensbonus würfeln" data-i18n-aria-label="de-schadensbonus-wurfeln" value="&{template:default} {{name=Schadensbonus}} {{Wurf=[[ @{damage_bonus_formula} ]]}}"></button><input type="hidden" name="attr_damage_bonus_formula"></div>
+            <div class="sheet-weapon-total-cell"><input type="number" name="attr_damage_bonus_total" readonly aria-label="Schadensbonus Gesamt" data-i18n-aria-label="de-schadensbonus-gesamt"><button type="roll" name="roll_damage_bonus" class="sheet-dice-roll" title="Schadensbonus würfeln" data-i18n-title="de-schadensbonus-wurfeln" aria-label="Schadensbonus würfeln" data-i18n-aria-label="de-schadensbonus-wurfeln" value="&{template:divine} {{name=Schadensbonus}} {{wurf=[[ @{damage_bonus_formula} ]]}}"></button><input type="hidden" name="attr_damage_bonus_formula"></div>
             <span class="sheet-weapons-fixed-type" data-i18n="de-betaubung">Betäubung</span>
             <span></span><input type="number" name="attr_damage_bonus_base" readonly aria-label="Schadensbonus Grund" data-i18n-aria-label="de-schadensbonus-grund">
             <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
@@ -1038,14 +1038,14 @@
     <div class="sheet-section sheet-magic-sphere-summary">
       <h2><span data-i18n="de-spharen">Sph&#228;ren</span></h2>
       <div class="sheet-magic-sphere-summary-grid sheet-sphere-roll-grid">
-        <div class="sheet-combat-attribute"><span><span data-i18n="de-feuer">Feuer</span></span><input type="number" class="sheet-linked-output" name="attr_sphere_fire" readonly><button type="roll" name="roll_quick_sphere_fire_0" class="sheet-dice-roll" value="&{template:default} {{name=fire}} {{Wurf=[[ @{sphere_fire_stage_query} ]]}}"></button></div>
-        <div class="sheet-combat-attribute"><span><span data-i18n="de-wasser">Wasser</span></span><input type="number" class="sheet-linked-output" name="attr_sphere_water" readonly><button type="roll" name="roll_quick_sphere_water_0" class="sheet-dice-roll" value="&{template:default} {{name=water}} {{Wurf=[[ @{sphere_water_stage_query} ]]}}"></button></div>
-        <div class="sheet-combat-attribute"><span><span data-i18n="de-erde">Erde</span></span><input type="number" class="sheet-linked-output" name="attr_sphere_earth" readonly><button type="roll" name="roll_quick_sphere_earth_0" class="sheet-dice-roll" value="&{template:default} {{name=earth}} {{Wurf=[[ @{sphere_earth_stage_query} ]]}}"></button></div>
-        <div class="sheet-combat-attribute"><span><span data-i18n="de-luft">Luft</span></span><input type="number" class="sheet-linked-output" name="attr_sphere_air" readonly><button type="roll" name="roll_quick_sphere_air_0" class="sheet-dice-roll" value="&{template:default} {{name=air}} {{Wurf=[[ @{sphere_air_stage_query} ]]}}"></button></div>
-        <div class="sheet-combat-attribute"><span><span data-i18n="de-leben">Leben</span></span><input type="number" class="sheet-linked-output" name="attr_sphere_life" readonly><button type="roll" name="roll_quick_sphere_life_0" class="sheet-dice-roll" value="&{template:default} {{name=life}} {{Wurf=[[ @{sphere_life_stage_query} ]]}}"></button></div>
-        <div class="sheet-combat-attribute"><span><span data-i18n="de-korper">K&#246;rper</span></span><input type="number" class="sheet-linked-output" name="attr_sphere_body" readonly><button type="roll" name="roll_quick_sphere_body_0" class="sheet-dice-roll" value="&{template:default} {{name=body}} {{Wurf=[[ @{sphere_body_stage_query} ]]}}"></button></div>
-        <div class="sheet-combat-attribute"><span><span data-i18n="de-tod">Tod</span></span><input type="number" class="sheet-linked-output" name="attr_sphere_death" readonly><button type="roll" name="roll_quick_sphere_death_0" class="sheet-dice-roll" value="&{template:default} {{name=death}} {{Wurf=[[ @{sphere_death_stage_query} ]]}}"></button></div>
-        <div class="sheet-combat-attribute"><span><span data-i18n="de-geist">Geist</span></span><input type="number" class="sheet-linked-output" name="attr_sphere_mind" readonly><button type="roll" name="roll_quick_sphere_mind_0" class="sheet-dice-roll" value="&{template:default} {{name=mind}} {{Wurf=[[ @{sphere_mind_stage_query} ]]}}"></button></div>
+        <div class="sheet-combat-attribute"><span><span data-i18n="de-feuer">Feuer</span></span><input type="number" class="sheet-linked-output" name="attr_sphere_fire" readonly><button type="roll" name="roll_quick_sphere_fire_0" class="sheet-dice-roll" value="&{template:divine} {{name=fire}} {{wurf=[[ @{sphere_fire_stage_query} ]]}}"></button></div>
+        <div class="sheet-combat-attribute"><span><span data-i18n="de-wasser">Wasser</span></span><input type="number" class="sheet-linked-output" name="attr_sphere_water" readonly><button type="roll" name="roll_quick_sphere_water_0" class="sheet-dice-roll" value="&{template:divine} {{name=water}} {{wurf=[[ @{sphere_water_stage_query} ]]}}"></button></div>
+        <div class="sheet-combat-attribute"><span><span data-i18n="de-erde">Erde</span></span><input type="number" class="sheet-linked-output" name="attr_sphere_earth" readonly><button type="roll" name="roll_quick_sphere_earth_0" class="sheet-dice-roll" value="&{template:divine} {{name=earth}} {{wurf=[[ @{sphere_earth_stage_query} ]]}}"></button></div>
+        <div class="sheet-combat-attribute"><span><span data-i18n="de-luft">Luft</span></span><input type="number" class="sheet-linked-output" name="attr_sphere_air" readonly><button type="roll" name="roll_quick_sphere_air_0" class="sheet-dice-roll" value="&{template:divine} {{name=air}} {{wurf=[[ @{sphere_air_stage_query} ]]}}"></button></div>
+        <div class="sheet-combat-attribute"><span><span data-i18n="de-leben">Leben</span></span><input type="number" class="sheet-linked-output" name="attr_sphere_life" readonly><button type="roll" name="roll_quick_sphere_life_0" class="sheet-dice-roll" value="&{template:divine} {{name=life}} {{wurf=[[ @{sphere_life_stage_query} ]]}}"></button></div>
+        <div class="sheet-combat-attribute"><span><span data-i18n="de-korper">K&#246;rper</span></span><input type="number" class="sheet-linked-output" name="attr_sphere_body" readonly><button type="roll" name="roll_quick_sphere_body_0" class="sheet-dice-roll" value="&{template:divine} {{name=body}} {{wurf=[[ @{sphere_body_stage_query} ]]}}"></button></div>
+        <div class="sheet-combat-attribute"><span><span data-i18n="de-tod">Tod</span></span><input type="number" class="sheet-linked-output" name="attr_sphere_death" readonly><button type="roll" name="roll_quick_sphere_death_0" class="sheet-dice-roll" value="&{template:divine} {{name=death}} {{wurf=[[ @{sphere_death_stage_query} ]]}}"></button></div>
+        <div class="sheet-combat-attribute"><span><span data-i18n="de-geist">Geist</span></span><input type="number" class="sheet-linked-output" name="attr_sphere_mind" readonly><button type="roll" name="roll_quick_sphere_mind_0" class="sheet-dice-roll" value="&{template:divine} {{name=mind}} {{wurf=[[ @{sphere_mind_stage_query} ]]}}"></button></div>
       </div>
     </div>
     <div class="sheet-section sheet-magic-section">
@@ -1459,6 +1459,13 @@
     </div>
   </section>
 </div><div class="sheet-roll20-hidden"><input type="hidden" name="attr_dexterity_formula"><input type="hidden" name="attr_strength_formula"><input type="hidden" name="attr_constitution_formula"><input type="hidden" name="attr_perception_formula"><input type="hidden" name="attr_willpower_formula"><input type="hidden" name="attr_charisma_formula"><input type="hidden" name="attr_sphere_fire_formula"><input type="hidden" name="attr_sphere_water_formula"><input type="hidden" name="attr_sphere_earth_formula"><input type="hidden" name="attr_sphere_air_formula"><input type="hidden" name="attr_sphere_life_formula"><input type="hidden" name="attr_sphere_body_formula"><input type="hidden" name="attr_sphere_death_formula"><input type="hidden" name="attr_sphere_mind_formula"><input type="hidden" name="attr_forcepool_formula"><input type="hidden" name="attr_initiative_formula"><input type="hidden" name="attr_defense_kw_melee_formula"><input type="hidden" name="attr_defense_kw_ranged_formula"><input type="hidden" name="attr_defense_mw_formula"><input type="hidden" name="attr_defense_sw_formula"><input type="hidden" name="attr_dexterity_stage_query"><input type="hidden" name="attr_strength_stage_query"><input type="hidden" name="attr_constitution_stage_query"><input type="hidden" name="attr_perception_stage_query"><input type="hidden" name="attr_willpower_stage_query"><input type="hidden" name="attr_charisma_stage_query"><input type="hidden" name="attr_sphere_fire_stage_query"><input type="hidden" name="attr_sphere_water_stage_query"><input type="hidden" name="attr_sphere_earth_stage_query"><input type="hidden" name="attr_sphere_air_stage_query"><input type="hidden" name="attr_sphere_life_stage_query"><input type="hidden" name="attr_sphere_body_stage_query"><input type="hidden" name="attr_sphere_death_stage_query"><input type="hidden" name="attr_sphere_mind_stage_query"><input type="hidden" name="attr_initiative_stage_query"><input type="hidden" name="attr_defense_kw_melee_stage_query"><input type="hidden" name="attr_defense_kw_ranged_stage_query"><input type="hidden" name="attr_defense_mw_stage_query"><input type="hidden" name="attr_defense_sw_stage_query"></div>
+<rolltemplate class="sheet-rolltemplate-divine">
+  <div class="sheet-roll-card">
+    <div class="sheet-roll-title">{{name}}</div>
+    <div class="sheet-roll-result"><span>Wurf</span> {{wurf}}</div>
+  </div>
+</rolltemplate>
+
 <script type="text/worker">
 (function () {
   "use strict";
@@ -1550,14 +1557,14 @@
     return result;
   }
   on("clicked:notes-stage", function () {
-    startRoll("&{template:default} {{name=Stufe}} {{Wurf=[[ " + stageQuery(1) + " ]]}}", function (result) {
+    startRoll("&{template:divine} {{name=Stufe}} {{wurf=[[ " + stageQuery(1) + " ]]}}", function (result) {
       finishRoll(result.rollId);
     });
   });
   on("clicked:notes-force", function () {
     var options = [];
     for (var count = 1; count <= 10; count++) options.push(count + "," + count + "d6!");
-    startRoll("&{template:default} {{name=Force}} {{Wurf=[[ ?{Force|" + options.join("|") + "} ]]}}", function (result) {
+    startRoll("&{template:divine} {{name=Force}} {{wurf=[[ ?{Force|" + options.join("|") + "} ]]}}", function (result) {
       finishRoll(result.rollId);
     });
   });
@@ -2262,7 +2269,7 @@
       var mode = a[prefix + "force_mode"];
       var stage = number(a, prefix + "sphere_test_stage") - number(a, "wound_torso_penalty") + (mode === "rank" ? force : 0);
       var dice = mode === "dice" && force ? "+" + force + "d6!" : "";
-      startRoll("&{template:default} {{name=Sphärenstärkeprobe}} {{Wurf=[[ " + stageQuery(stage) + dice + " ]]}}", function (results) {
+      startRoll("&{template:divine} {{name=Sphärenstärkeprobe}} {{wurf=[[ " + stageQuery(stage) + dice + " ]]}}", function (results) {
         finishRoll(results.rollId);
         getAttrs(["damage_forcepool_1"], function (pool) {
           var out = {};
@@ -2294,7 +2301,7 @@
       var force = a[forceModeKey] === "none" ? 0 : Math.max(0, Math.floor(number(a, forceKey)));
       var forceDice = a[forceModeKey] === "dice" && force ? "+" + force + "d6!" : "";
       var formula = stageQuery(total) + forceDice;
-      startRoll("&{template:default} {{name=" + abilityName + "}} {{Wurf=[[ " + formula + " ]]}}", function (results) {
+      startRoll("&{template:divine} {{name=" + abilityName + "}} {{wurf=[[ " + formula + " ]]}}", function (results) {
         finishRoll(results.rollId);
         getAttrs(keys, function (a) {
           var out = {}, selected = [], first = "";
