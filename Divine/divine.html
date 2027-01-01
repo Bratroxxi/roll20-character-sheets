@@ -2330,9 +2330,14 @@
       for (var extra = 0; extra <= 20; extra++) options.push(extra + "," + diceForStage(stage + 2 * extra) + dice);
       startRoll("&{template:default} {{name=Sphärenstärkeprobe}} {{Wurf=[[ ?{Extraerfolge|" + options.join("|") + "} ]]}}", function (results) {
         finishRoll(results.rollId);
-        var out = {};
-        out[forceKey] = 0;
-        setAttrsForExistingRows("magicabilities", out, {silent: true}, recalcMagicAbilities);
+        getAttrs(["damage_forcepool_1"], function (pool) {
+          var out = {};
+          out[forceKey] = 0;
+          if (force > 0 && (mode === "rank" || mode === "dice")) {
+            out.damage_forcepool_1 = number(pool, "damage_forcepool_1") + force;
+          }
+          setAttrsForExistingRows("magicabilities", out, {silent: true}, recalcMagicAbilities);
+        });
       });
     });
   }
