@@ -839,11 +839,11 @@
             <input type="hidden" name="attr_weapon_beast_slot">
             <div class="sheet-weapons-row">
               <input type="text" name="attr_weapon_name" aria-label="Waffenname" data-i18n-aria-label="de-waffenname">
-              <div class="sheet-weapon-total-cell"><input type="number" name="attr_weapon_total" readonly aria-label="Waffengesamt" data-i18n-aria-label="de-waffengesamt"><button type="roll" name="roll_weapon_total" class="sheet-dice-roll" title="Waffe würfeln" data-i18n-title="de-waffe-wurfeln" aria-label="Waffe würfeln" data-i18n-aria-label="de-waffe-wurfeln" value="&{template:divine} {{name=@{weapon_name}}} {{wurf=[[ @{weapon_total_formula} ]]}}"></button></div>
+              <div class="sheet-weapon-total-cell"><input type="number" name="attr_weapon_total" readonly aria-label="Waffengesamt" data-i18n-aria-label="de-waffengesamt"><button type="roll" name="roll_weapon_total" class="sheet-dice-roll" title="Waffe würfeln" data-i18n-title="de-waffe-wurfeln" aria-label="Waffe würfeln" data-i18n-aria-label="de-waffe-wurfeln" value="&{template:divine} {{name=@{weapon_name}}} {{wurf=[[ @{weapon_total_formula} ]]}} {{waffe=1}} {{rd=@{weapon_rd}}}"></button></div>
               <input type="text" name="attr_weapon_type" aria-label="Waffenart" data-i18n-aria-label="de-waffenart">
               <input type="checkbox" class="sheet-weapon-ranged" name="attr_weapon_ranged" value="1" aria-label="Fernkampfwaffe" data-i18n-aria-label="de-fernkampfwaffe">
               <input type="number" name="attr_weapon_base" aria-label="Waffengrundwert" data-i18n-aria-label="de-waffengrundwert">
-              <input type="number" name="attr_weapon_rd" aria-label="Rüstungsdurchdringung" data-i18n-aria-label="de-rustungsdurchdringung">
+              <input type="number" name="attr_weapon_rd" value="0" aria-label="Rüstungsdurchdringung" data-i18n-aria-label="de-rustungsdurchdringung">
               <input type="number" name="attr_weapon_weight" min="0" step="0.1" aria-label="Waffengewicht" data-i18n-aria-label="de-waffengewicht">
               <input class="sheet-weapon-recoil" type="number" name="attr_weapon_recoil_compensation" aria-label="Rückstoßkompensation" data-i18n-aria-label="de-ruckstosskompensation">
               <input type="number" name="attr_weapon_k" aria-label="K" data-i18n-aria-label="de-k">
@@ -1463,6 +1463,9 @@
   <div class="sheet-roll-card">
     <div class="sheet-roll-title">{{name}}</div>
     <div class="sheet-roll-result"><span>Wurf</span> {{wurf}}</div>
+    {{#waffe}}
+    <div class="sheet-roll-result"><span data-i18n="de-rustungsdurchdringung">Rüstungsdurchdringung</span><strong>{{rd}}</strong></div>
+    {{/waffe}}
   </div>
 </rolltemplate>
 
